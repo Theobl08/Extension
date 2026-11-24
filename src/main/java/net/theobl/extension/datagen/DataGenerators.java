@@ -49,5 +49,6 @@ public class DataGenerators {
         event.createProvider(ModParticleDescriptionProvider::new);
 
         event.createProvider(ModBiomeTagsProvider::new);
+        event.createProvider(ModWorldPresetTagsProvider::new);
     }
 }
