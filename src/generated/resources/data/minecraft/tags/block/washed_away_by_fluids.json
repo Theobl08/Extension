@@ -4,6 +4,10 @@
     "extension:orange_shrub",
     "extension:yellow_shrub",
     "extension:ender_torch",
-    "extension:ender_wall_torch"
+    "extension:ender_wall_torch",
+    "extension:potted_red_poplar_sapling",
+    "extension:potted_orange_poplar_sapling",
+    "extension:potted_yellow_poplar_sapling",
+    "extension:potted_potato_sprouts"
   ]
 }

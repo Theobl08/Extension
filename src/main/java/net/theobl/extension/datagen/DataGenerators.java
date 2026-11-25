@@ -43,6 +43,7 @@ public class DataGenerators {
         event.createProvider(ModGlobalLootModifierProvider::new);
 
         event.createBlockAndItemTags(ModBlockTagsProvider::new, ModItemTagsProvider::new);
+        event.createProvider(ModEntityTypeTagsProvider::new);
         event.createProvider(ModFluidTagsProvider::new);
 
         event.createProvider(ModModelProvider::new);

@@ -1,0 +1,10 @@
+{
+  "values": [
+    "extension:ender_fire",
+    "extension:copper_fire",
+    "extension:redstone_fire",
+    "extension:ender_campfire",
+    "extension:copper_campfire",
+    "extension:redstone_campfire"
+  ]
+}

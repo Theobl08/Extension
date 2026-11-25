@@ -4,19 +4,18 @@ import net.minecraft.core.HolderLookup;
 import net.minecraft.core.registries.BuiltInRegistries;
 import net.minecraft.data.PackOutput;
 import net.minecraft.references.BlockItemIds;
-import net.minecraft.resources.ResourceKey;
 import net.minecraft.tags.BlockItemTagId;
 import net.minecraft.tags.BlockItemTags;
 import net.minecraft.tags.BlockTags;
 import net.minecraft.tags.TagKey;
 import net.minecraft.world.level.block.*;
-import net.minecraft.world.level.block.state.properties.WoodType;
 import net.neoforged.neoforge.common.Tags;
 import net.neoforged.neoforge.common.data.BlockTagsProvider;
 import net.neoforged.neoforge.registries.DeferredHolder;
 import net.theobl.extension.Extension;
 import net.theobl.extension.block.FletchingTableBlock;
 import net.theobl.extension.block.ModBlocks;
+import net.theobl.extension.tags.ModBlockItemTags;
 import net.theobl.extension.tags.ModBlockTags;
 
 import java.util.concurrent.CompletableFuture;
@@ -44,6 +43,8 @@ public class ModBlockTagsProvider extends BlockTagsProvider {
         tag(Tags.BlockItems.GLASS_PANES).add(ModBlocks.TINTED_GLASS_PANE);
         tag(BlockTags.BLOCKS_MOTION_NO_LEAVES)
                 .add(ModBlocks.TINTED_GLASS_PANE)
+                .add(ModBlocks.ENDER_CAMPFIRE, ModBlocks.COPPER_CAMPFIRE, ModBlocks.REDSTONE_CAMPFIRE)
+                .add(ModBlocks.SOUL_O_LANTERN, ModBlocks.ENDER_O_LANTERN, ModBlocks.COPPER_O_LANTERN, ModBlocks.REDSTONE_O_LANTERN)
                 .add(ModBlocks.CERULEAN_FROGLIGHT, ModBlocks.CARMINE_FROGLIGHT)
                 .addAll(ModBlocks.CRAFTING_TABLES)
                 .addAll(ModBlocks.CARTOGRAPHY_TABLES)
@@ -54,7 +55,19 @@ public class ModBlockTagsProvider extends BlockTagsProvider {
                 .addAll(ModBlocks.LECTERNS)
                 .addAll(ModBlocks.BARRELS)
                 .addAll(ModBlocks.CRAFTERS)
-                .add(ModBlocks.CRYING_ENCHANTING_TABLE);
+                .add(ModBlocks.CRYING_ENCHANTING_TABLE)
+                .add(ModBlocks.POLISHED_STONE)
+                .add(ModBlocks.CHISELED_GRANITE, ModBlocks.GRANITE_BRICKS)
+                .add(ModBlocks.CHISELED_DIORITE, ModBlocks.DIORITE_BRICKS)
+                .add(ModBlocks.CHISELED_ANDESITE, ModBlocks.ANDESITE_BRICKS)
+                .add(ModBlocks.CHISELED_END_STONE_BRICKS, ModBlocks.POLISHED_END_STONE)
+                .add(ModBlocks.CHISELED_MUD_BRICKS, ModBlocks.POLISHED_PACKED_MUD)
+                .add(ModBlocks.CHISELED_PRISMARINE, ModBlocks.POLISHED_PRISMARINE)
+                .add(ModBlocks.MOSSY_COBBLED_DEEPSLATE, ModBlocks.MOSSY_DEEPSLATE_BRICKS)
+                .add(ModBlocks.NETHER_BRICK_TILES, ModBlocks.NETHER_BRICK_PILLAR)
+                .add(ModBlocks.CRACKED_RED_NETHER_BRICKS, ModBlocks.CHISELED_RED_NETHER_BRICKS, ModBlocks.RED_NETHER_BRICK_TILES, ModBlocks.RED_NETHER_BRICK_PILLAR)
+                .add(ModBlocks.BLUE_NETHER_BRICKS, ModBlocks.CRACKED_BLUE_NETHER_BRICKS, ModBlocks.CHISELED_BLUE_NETHER_BRICKS, ModBlocks.BLUE_NETHER_BRICK_TILES, ModBlocks.BLUE_NETHER_BRICK_PILLAR)
+                .add(ModBlocks.SOUL_SANDSTONE, ModBlocks.CHISELED_SOUL_SANDSTONE, ModBlocks.CUT_SOUL_SANDSTONE, ModBlocks.SMOOTH_SOUL_SANDSTONE);
         tag(Tags.BlockItems.BOOKSHELVES).addAll(ModBlocks.BOOKSHELVES);
         tag(BlockTags.ENCHANTMENT_POWER_PROVIDER).addAll(ModBlocks.BOOKSHELVES);
         tag(Tags.BlockItems.FROGLIGHTS).add(ModBlocks.CERULEAN_FROGLIGHT, ModBlocks.CARMINE_FROGLIGHT);
@@ -63,6 +76,11 @@ public class ModBlockTagsProvider extends BlockTagsProvider {
                 .add(ModBlocks.REDSTONE_O_LANTERN)
                 .add(ModBlocks.COPPER_O_LANTERN)
                 .add(ModBlocks.ENDER_O_LANTERN);
+
+        tag(Tags.BlockItems.COBBLESTONES_MOSSY).add(ModBlocks.MOSSY_COBBLED_DEEPSLATE);
+        tag(BlockTags.DANGEROUS_FOR_TELEPORTATION)
+                .add(ModBlocks.ENDER_FIRE, ModBlocks.COPPER_FIRE, ModBlocks.REDSTONE_FIRE)
+                .add(ModBlocks.ENDER_CAMPFIRE, ModBlocks.COPPER_CAMPFIRE, ModBlocks.REDSTONE_CAMPFIRE);
 
         tag(BlockTags.MINEABLE_WITH_AXE)
                 .add(ModBlocks.SOUL_O_LANTERN)
@@ -86,6 +104,9 @@ public class ModBlockTagsProvider extends BlockTagsProvider {
         tag(BlockTags.WALL_POST_OVERRIDE).add(ModBlocks.ENDER_TORCH);
         tag(BlockTags.CAMPFIRES).add(ModBlocks.COPPER_CAMPFIRE, ModBlocks.REDSTONE_CAMPFIRE, ModBlocks.ENDER_CAMPFIRE);
         tag(BlockTags.SOUL_FIRE_BASE_BLOCKS).add(ModBlocks.SOUL_O_LANTERN).add(ModBlocks.CERULEAN_FROGLIGHT);
+        tag(Tags.BlockItems.SANDSTONE_BLOCKS).addTag(ModBlockItemTags.SANDSTONE_SOUL_BLOCKS.block());
+        tag(Tags.BlockItems.SANDSTONE_STAIRS).addTag(ModBlockItemTags.SANDSTONE_SOUL_STAIRS.block());
+        tag(Tags.BlockItems.SANDSTONE_SLABS).addTag(ModBlockItemTags.SANDSTONE_SOUL_SLABS.block());
         tag(Tags.BlockItems.PUMPKINS)
                 .add(ModBlocks.SOUL_O_LANTERN)
                 .add(ModBlocks.COPPER_O_LANTERN)
@@ -163,6 +184,8 @@ public class ModBlockTagsProvider extends BlockTagsProvider {
         tag(BlockTags.REPLACEABLE).add(ModBlocks.ORANGE_SHRUB, ModBlocks.YELLOW_SHRUB);
         tag(BlockTags.ENCHANTMENT_POWER_TRANSMITTER).add(ModBlocks.ORANGE_SHRUB, ModBlocks.YELLOW_SHRUB);
 
+        tag(BlockTags.CONDUIT_EFFECT_BLOCK).add(ModBlocks.CHISELED_PRISMARINE, ModBlocks.POLISHED_PRISMARINE);
+
         for(DeferredHolder<Block, ? extends Block> deferredBlock : ModBlocks.BLOCKS.getEntries()){
             if(deferredBlock.get() instanceof StairBlock)
                 tag(BlockTags.STAIRS).add(deferredBlock);
@@ -207,17 +230,22 @@ public class ModBlockTagsProvider extends BlockTagsProvider {
             if(deferredBlock.get() instanceof SaplingBlock)
                 tag(BlockItemTags.SAPLINGS.block()).add(deferredBlock);
 
+            if(deferredBlock.get() instanceof FlowerPotBlock) {
+                tag(BlockTags.FLOWER_POTS).add(deferredBlock);
+                tag(BlockTags.WASHED_AWAY_BY_FLUIDS).add(deferredBlock);
+            }
+
             if(deferredBlock.get() instanceof LeavesBlock)
                 tag(BlockTags.LEAVES).add(deferredBlock);
 
             if(deferredBlock.get().toString().contains("soul_sandstone")) {
                 tag(BlockTags.SOUL_FIRE_BASE_BLOCKS).add(deferredBlock);
                 if(deferredBlock.get() instanceof StairBlock)
-                    tag(Tags.BlockItems.SANDSTONE_STAIRS).add(deferredBlock);
+                    tag(ModBlockItemTags.SANDSTONE_SOUL_STAIRS).add(deferredBlock);
                 else if(deferredBlock.get() instanceof SlabBlock)
-                    tag(Tags.BlockItems.SANDSTONE_SLABS).add(deferredBlock);
+                    tag(ModBlockItemTags.SANDSTONE_SOUL_SLABS).add(deferredBlock);
                 else if(!(deferredBlock.get() instanceof WallBlock))
-                    tag(Tags.BlockItems.SANDSTONE_BLOCKS).add(deferredBlock);
+                    tag(ModBlockItemTags.SANDSTONE_SOUL_BLOCKS).add(deferredBlock);
             }
             
             if(mineableWithPickaxe(deferredBlock.get()))
@@ -232,6 +260,7 @@ public class ModBlockTagsProvider extends BlockTagsProvider {
         return !(block instanceof WallBlock) && // "#minecraft:wall" is already in the tag
                 !(block instanceof ChiseledBookShelfBlock) && //chiseled bookshelves goes into "#minecraft:mineable/axe" tag
                 (block.toString().contains("soul_sandstone") ||
+                        block.toString().contains("cobbled") ||
                         block.toString().contains("brick") ||
                         block.toString().contains("smooth") ||
                         block.toString().contains("polished") ||

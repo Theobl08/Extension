@@ -21,6 +21,7 @@ import net.theobl.extension.Extension;
 import net.theobl.extension.block.FletchingTableBlock;
 import net.theobl.extension.block.ModBlocks;
 import net.theobl.extension.item.ModItems;
+import net.theobl.extension.tags.ModBlockItemTags;
 import net.theobl.extension.tags.ModBlockTags;
 import net.theobl.extension.tags.ModItemTags;
 
@@ -41,6 +42,7 @@ public class ModItemTagsProvider extends BlockTagCopyingItemTagProvider {
         tag(Tags.Items.CROPS).add(ModItems.BLUE_NETHER_WART);
         tag(Tags.Items.BRICKS_NETHER).add(ModItems.RED_NETHER_BRICK, ModItems.BLUE_NETHER_BRICK);
         tag(Tags.Items.BRICKS).add(ModItems.RED_NETHER_BRICK, ModItems.BLUE_NETHER_BRICK);
+        tag(Tags.Items.CROPS_NETHER_WART).add(ModItems.BLUE_NETHER_WART);
 
         tag(ItemTags.BOATS).add(ModItems.POTATO_RAFT);
         tag(ItemTags.CHEST_BOATS).add(ModItems.POTATO_CHEST_RAFT);
@@ -85,8 +87,26 @@ public class ModItemTagsProvider extends BlockTagCopyingItemTagProvider {
         copy(Tags.BlockItems.SANDSTONE_BLOCKS);
         copy(Tags.BlockItems.SANDSTONE_STAIRS);
         copy(Tags.BlockItems.SANDSTONE_SLABS);
+        copy(ModBlockItemTags.SANDSTONE_SOUL_BLOCKS);
+        copy(ModBlockItemTags.SANDSTONE_SOUL_STAIRS);
+        copy(ModBlockItemTags.SANDSTONE_SOUL_SLABS);
+
+        copy(Tags.BlockItems.COBBLESTONES_MOSSY);
 
         tag(ItemTags.SULFUR_CUBE_ARCHETYPE_FAST_FLAT).add(ModBlocks.CERULEAN_FROGLIGHT.asItem(), ModBlocks.CARMINE_FROGLIGHT.asItem());
+        tag(ItemTags.SULFUR_CUBE_ARCHETYPE_SLOW_BOUNCY)
+                .add(ModBlocks.POLISHED_STONE.asItem())
+                .add(ModBlocks.CHISELED_GRANITE.asItem(), ModBlocks.GRANITE_BRICKS.asItem())
+                .add(ModBlocks.CHISELED_DIORITE.asItem(), ModBlocks.DIORITE_BRICKS.asItem())
+                .add(ModBlocks.CHISELED_ANDESITE.asItem(), ModBlocks.ANDESITE_BRICKS.asItem())
+                .add(ModBlocks.CHISELED_END_STONE_BRICKS.asItem(), ModBlocks.POLISHED_END_STONE.asItem())
+                .add(ModBlocks.CHISELED_PRISMARINE.asItem(), ModBlocks.POLISHED_PRISMARINE.asItem())
+                .add(ModBlocks.CHISELED_MUD_BRICKS.asItem(), ModBlocks.POLISHED_PACKED_MUD.asItem())
+                .add(ModBlocks.MOSSY_COBBLED_DEEPSLATE.asItem(), ModBlocks.MOSSY_DEEPSLATE_BRICKS.asItem())
+                .add(ModBlocks.NETHER_BRICK_TILES.asItem(), ModBlocks.NETHER_BRICK_PILLAR.asItem())
+                .add(ModBlocks.CRACKED_RED_NETHER_BRICKS.asItem(), ModBlocks.CHISELED_RED_NETHER_BRICKS.asItem(), ModBlocks.RED_NETHER_BRICK_TILES.asItem(), ModBlocks.RED_NETHER_BRICK_PILLAR.asItem())
+                .add(ModBlocks.BLUE_NETHER_BRICKS.asItem(), ModBlocks.CRACKED_BLUE_NETHER_BRICKS.asItem(), ModBlocks.CHISELED_BLUE_NETHER_BRICKS.asItem(), ModBlocks.BLUE_NETHER_BRICK_TILES.asItem(), ModBlocks.BLUE_NETHER_BRICK_PILLAR.asItem())
+                .add(ModBlocks.SOUL_SANDSTONE.asItem(), ModBlocks.CHISELED_SOUL_SANDSTONE.asItem(), ModBlocks.CUT_SOUL_SANDSTONE.asItem(), ModBlocks.SMOOTH_SOUL_SANDSTONE.asItem());
         copy(Tags.BlockItems.FROGLIGHTS);
 
         ModItems.ITEMS.getEntries().stream()

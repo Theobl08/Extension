@@ -1,10 +1,12 @@
-// 26.3	2026-10-21T16:46:32.4242166	extension-global/Tags for minecraft:item mod id extension
+// 26.3	2026-11-25T23:20:00.8062821	extension-global/Tags for minecraft:item mod id extension
 36f8cbc5e9616d7035a1297ed9de1d21f5acc0a0 data/c/tags/item/barrels/wooden.json
 ec11c9e13861d470609a4ba896ce98c1f7d7ba15 data/c/tags/item/bookshelves.json
 1ffde89156c430e080a90e8fc936c2b8f6d8462a data/c/tags/item/bricks.json
 1ffde89156c430e080a90e8fc936c2b8f6d8462a data/c/tags/item/bricks/nether.json
 e768573e1cfc76c83546e30e619f135421c1d750 data/c/tags/item/buckets.json
+2aee1117d2fc55569ff6958a113b96c99d257b4f data/c/tags/item/cobblestones/mossy.json
 d4dca80551a0d488392912428cdc618c8b8e9197 data/c/tags/item/crops.json
+d4dca80551a0d488392912428cdc618c8b8e9197 data/c/tags/item/crops/nether_wart.json
 6af7f26669e374797e819a720298b940f77a2c18 data/c/tags/item/fences.json
 7c52b8a04b033a00afebd30f88dc97c4e606478a data/c/tags/item/fences/nether_brick.json
 e425c47578377de2388a2a345e79caccab792af8 data/c/tags/item/fence_gates/wooden.json
@@ -13,9 +15,12 @@ e994b502fa84d2d351afd20245604823cdd325df data/c/tags/item/glass_panes.json
 d41ede5f1302b43f5dbd755f9f7deaf12f9bafa3 data/c/tags/item/natural_woods.json
 220cbd17fbf58970272245dfa32378d315d17bd9 data/c/tags/item/player_workstations/crafting_tables.json
 4f53cb5679c9e707a8afdb5e981da3b9abea243f data/c/tags/item/pumpkins.json
-ee90fd36ae9a8638d0d8f73aa91314f85ac2e3bd data/c/tags/item/sandstone/blocks.json
-4129d63523084b45c78c6fc8da77ed857f6e6a75 data/c/tags/item/sandstone/slabs.json
-bdef780f9a4c2965de35f74f5eb088150d9f694d data/c/tags/item/sandstone/stairs.json
+13b8c80dd8e76a86a53cc7ac89baa98b3dbe13cc data/c/tags/item/sandstone/blocks.json
+a0b2145d7a1be59a521cf652dad05bd054c711eb data/c/tags/item/sandstone/slabs.json
+ee90fd36ae9a8638d0d8f73aa91314f85ac2e3bd data/c/tags/item/sandstone/soul_blocks.json
+4129d63523084b45c78c6fc8da77ed857f6e6a75 data/c/tags/item/sandstone/soul_slabs.json
+bdef780f9a4c2965de35f74f5eb088150d9f694d data/c/tags/item/sandstone/soul_stairs.json
+19592187212d036d72adcf915d54db1f0785453b data/c/tags/item/sandstone/stairs.json
 9d1a60ca9042e6c9da04de26992bce02688d12c7 data/c/tags/item/villager_job_sites.json
 7d83990af18caa2d1c7bc2ae972a60a5ef83d002 data/extension/tags/item/copper_fire_base_blocks.json
 09b6ec40b2b41dc1aaedf9b7ed6d9d948f37737d data/extension/tags/item/ender_fire_base_blocks.json
@@ -38,6 +43,7 @@ fb08e79ad6a72de180b1d4b584fe8db7ed01bb10 data/minecraft/tags/item/planks.json
 7bf4c8729ec68923908dd30c2c51777a358bcb06 data/minecraft/tags/item/soul_fire_base_blocks.json
 50831fb3f976b4a251122759400169cb9afeb268 data/minecraft/tags/item/stairs.json
 79e89080a565f3434bd05d9070fb5a71ea7fbbda data/minecraft/tags/item/sulfur_cube_archetype/fast_flat.json
+6d8fb372da9805a8565d9ceca07917cc5279c0a7 data/minecraft/tags/item/sulfur_cube_archetype/slow_bouncy.json
 4a35feacbc6f72c4a203d2dcb08dd4a143200af0 data/minecraft/tags/item/walls.json
 05463d3307b5cf48def4b2e9168575393570e9c6 data/minecraft/tags/item/wooden_buttons.json
 9dc2e3835f586ad0fcbc3ac9706d3b02285677fe data/minecraft/tags/item/wooden_doors.json
