@@ -1,4 +1,4 @@
-// 26.3	2026-10-22T16:09:15.1045917	extension-global/Model Definitions - extension
+// 26.3	2026-11-25T17:30:54.327556	extension-global/Model Definitions - extension
 ae4a2e7f5077949611658877c0c00d6829b76e85 assets/extension/blockstates/acacia_barrel.json
 01c2ee2af2b0277d3cab85e2833ad86f54d8499e assets/extension/blockstates/acacia_beehive.json
 bbc2c6dca4ccf5e4a9d05f5f2fba572ee87793c6 assets/extension/blockstates/acacia_bookshelf.json
@@ -203,6 +203,7 @@ fed9cc11d9b36d3a84091a25d759ff72b966c795 assets/extension/blockstates/potato_sig
 a29c410324a85232888b80030bb3dc647acbbb12 assets/extension/blockstates/potato_wall_sign.json
 c12d7567fdfa06ce3cd78a13a224d6794375ac1b assets/extension/blockstates/potion_cauldron.json
 d635a4ebab546fa92d3719a4e45a9cc785cd7875 assets/extension/blockstates/potted_orange_poplar_sapling.json
+4c62183594c39e77af1f5ebe8ebddf1443bbdaae assets/extension/blockstates/potted_potato_sprouts.json
 f68d7daeb424a55453a1401773cfb9eeaf8df496 assets/extension/blockstates/potted_red_poplar_sapling.json
 bc1e0c7ad9cb068ef9550fb967c63f13d86b8624 assets/extension/blockstates/potted_yellow_poplar_sapling.json
 8c4cfe20142544e299b33fa2d436655ab11225b6 assets/extension/blockstates/prismarine_brick_wall.json
@@ -1038,6 +1039,7 @@ c9dfa495aa443d7472159ab2d45b7ce6b66d7591 assets/extension/models/block/potato_tr
 e23fd4b083249b2bcabcaf5254da7d068d177749 assets/extension/models/block/potato_wall_hanging_sign.json
 84b9a3bebf4852416e8a1e50f8a0c13c31b33d16 assets/extension/models/block/potato_wall_sign.json
 295f7003ab49f4a602ff1ef361a3c3e388b94f79 assets/extension/models/block/potted_orange_poplar_sapling.json
+35027791c7440a8e528dd7524059e7dbe3e981ae assets/extension/models/block/potted_potato_sprouts.json
 d737ee692b5e76d04d556c84a4809e5b0f3a4e43 assets/extension/models/block/potted_red_poplar_sapling.json
 0c1c53194ece0f49bd3d40929f33825e2a43f21b assets/extension/models/block/potted_yellow_poplar_sapling.json
 bd4999f0323af99351b67be243d70858bc115f32 assets/extension/models/block/prismarine_brick_wall_inventory.json

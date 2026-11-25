@@ -16,6 +16,7 @@ import net.minecraft.data.PackOutput;
 import net.minecraft.resources.Identifier;
 import net.minecraft.world.item.BlockItem;
 import net.minecraft.world.item.Item;
+import net.minecraft.world.level.FoliageColor;
 import net.minecraft.world.level.block.Block;
 import net.minecraft.world.level.block.Blocks;
 import net.minecraft.world.level.block.LayeredCauldronBlock;
@@ -171,8 +172,8 @@ public class ModModelProvider extends ModelProvider {
         blockModels.createTrivialBlock(ModBlocks.POTATO_FRUIT.get(), TexturedModel.CUBE_BOTTOM_TOP);
         blockModels.createAxisAlignedPillarBlockCustomModel(ModBlocks.POTATO_PEDICULE.get(), plainVariant(ModelLocationUtils.getModelLocation(ModBlocks.POTATO_PEDICULE.get())));
         blockModels.registerSimpleFlatItemModel(ModBlocks.POTATO_PEDICULE.asItem());
-        blockModels.createCrossBlockWithDefaultItem(ModBlocks.POTATO_SPROUTS.get(), BlockModelGenerators.PlantType.NOT_TINTED);
-        blockModels.createTintedLeaves(ModBlocks.POTATO_LEAVES.get(), TexturedModel.LEAVES, -12012264);
+        blockModels.createPlantWithDefaultItem(ModBlocks.POTATO_SPROUTS.get(), ModBlocks.POTTED_POTATO_SPROUTS.get(), BlockModelGenerators.PlantType.NOT_TINTED);
+        blockModels.createTintedLeaves(ModBlocks.POTATO_LEAVES.get(), TexturedModel.LEAVES, FoliageColor.FOLIAGE_DEFAULT);
         blockModels.woodProvider(ModBlocks.POTATO_STEM.get()).log(ModBlocks.POTATO_STEM.get()).wood(ModBlocks.POTATO_HYPHAE.get());
         blockModels.createShelf(ModBlocks.POTATO_SHELF.get(), ModBlocks.POTATO_PLANKS.get());
     }

@@ -1,4 +1,4 @@
-// 26.3	2026-11-25T15:37:58.3360791	Registries for Reloadable (extension[1]): [minecraft, extension]
+// 26.3	2026-11-25T17:30:54.3395546	Registries for Reloadable (extension[1]): [minecraft, extension]
 63a45c5a98c25611258a8b7e235c19721cbec0fd data/extension/advancement/recipes/building_blocks/acacia_bookshelf.json
 9a038ede8d7f8a06c8a2a22b4c45fc67a73082f9 data/extension/advancement/recipes/building_blocks/acacia_chiseled_bookshelf.json
 340685fd2c5a916508f72eb45ceb9553b9c7f77d data/extension/advancement/recipes/building_blocks/andesite_bricks.json
@@ -585,6 +585,7 @@ db5d121979c880adc01ddb60f97a3da2e82bef69 data/extension/loot_table/blocks/potato
 605a6dcacd5811fa96490ef3574cc2fc1c96f312 data/extension/loot_table/blocks/potato_trapdoor.json
 99d72941e3bfca46c9fea0740c1ca40e21ca764d data/extension/loot_table/blocks/potion_cauldron.json
 c468c0c3906f63e9b90604705692f8ed4e06a4a7 data/extension/loot_table/blocks/potted_orange_poplar_sapling.json
+74b305e513058a6472d78886f4603d1370d09c2e data/extension/loot_table/blocks/potted_potato_sprouts.json
 9e2fa43b79ac97be94952868bfd00645726f430f data/extension/loot_table/blocks/potted_red_poplar_sapling.json
 cd890bd03e6ea155181b3d599b85d5d7fba545f9 data/extension/loot_table/blocks/potted_yellow_poplar_sapling.json
 dc66bd1175aaca3e787ee1106e8986eb2ae4bdd7 data/extension/loot_table/blocks/prismarine_brick_wall.json

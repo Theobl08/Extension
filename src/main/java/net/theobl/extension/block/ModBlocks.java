@@ -450,6 +450,11 @@ public class ModBlocks {
                     .rarity(ModEnumProxy.POTATO_RARITY.getValue())
                     .compostable(ContextIntProviders.COMPOSTABLE_LOW)
     );
+    public static final DeferredBlock<Block> POTTED_POTATO_SPROUTS = BLOCKS.registerBlock(
+            "potted_potato_sprouts",
+            p -> new FlowerPotBlock(() -> (FlowerPotBlock) Blocks.FLOWER_POT, POTATO_SPROUTS, p),
+            p -> p.instabreak().noOcclusion().pushReaction(PushReaction.POPPED)
+    );
     public static final DeferredBlock<Block> POTATO_LEAVES = registerBlock(
             "potato_leaves",
             p -> new TintedParticleLeavesBlock(0.01F, p),
