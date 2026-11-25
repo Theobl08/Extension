@@ -1,0 +1,339 @@
+{
+  "multipart": [
+    {
+      "apply": {
+        "model": "extension:block/enhanced_bars/iron_bars_post_ends_up"
+      },
+      "when": {
+        "OR": [
+          {
+            "up": "false"
+          },
+          {
+            "east": "true",
+            "west": "true",
+            "up_east": "false",
+            "up_west": "false"
+          },
+          {
+            "north": "true",
+            "south": "true",
+            "up_north": "false",
+            "up_south": "false"
+          },
+          {
+            "east": "false",
+            "north": "true",
+            "south": "false",
+            "west": "true",
+            "up_north": "false",
+            "up_west": "false"
+          },
+          {
+            "east": "true",
+            "north": "false",
+            "south": "true",
+            "west": "false",
+            "up_east": "false",
+            "up_south": "false"
+          },
+          {
+            "east": "true",
+            "north": "true",
+            "south": "false",
+            "west": "false",
+            "up_east": "false",
+            "up_north": "false"
+          },
+          {
+            "east": "false",
+            "north": "false",
+            "south": "true",
+            "west": "true",
+            "up_south": "false",
+            "up_west": "false"
+          }
+        ]
+      }
+    },
+    {
+      "apply": {
+        "model": "extension:block/enhanced_bars/iron_bars_post_ends_down"
+      },
+      "when": {
+        "OR": [
+          {
+            "down": "false"
+          },
+          {
+            "east": "false",
+            "north": "false",
+            "south": "false",
+            "west": "false",
+            "down_east": "true"
+          },
+          {
+            "east": "false",
+            "north": "false",
+            "south": "false",
+            "west": "false",
+            "down_north": "true"
+          },
+          {
+            "east": "false",
+            "north": "false",
+            "south": "false",
+            "west": "false",
+            "down_south": "true"
+          },
+          {
+            "east": "false",
+            "north": "false",
+            "south": "false",
+            "west": "false",
+            "down_west": "true"
+          },
+          {
+            "east": "true",
+            "west": "true",
+            "down_east": "false",
+            "down_west": "false"
+          },
+          {
+            "north": "true",
+            "south": "true",
+            "down_north": "false",
+            "down_south": "false"
+          }
+        ]
+      }
+    },
+    {
+      "apply": {
+        "model": "extension:block/enhanced_bars/iron_bars_post_ends_up_east"
+      },
+      "when": {
+        "OR": [
+          {
+            "east": "true",
+            "north": "true",
+            "south": "true",
+            "up_east": "false"
+          }
+        ]
+      }
+    },
+    {
+      "apply": {
+        "model": "extension:block/enhanced_bars/iron_bars_post_ends_up_north"
+      },
+      "when": {
+        "OR": [
+          {
+            "east": "true",
+            "north": "true",
+            "west": "true",
+            "up_north": "false"
+          }
+        ]
+      }
+    },
+    {
+      "apply": {
+        "model": "extension:block/enhanced_bars/iron_bars_post_ends_up_south"
+      },
+      "when": {
+        "OR": [
+          {
+            "east": "true",
+            "south": "true",
+            "west": "true",
+            "up_south": "false"
+          }
+        ]
+      }
+    },
+    {
+      "apply": {
+        "model": "extension:block/enhanced_bars/iron_bars_post_ends_up_west"
+      },
+      "when": {
+        "OR": [
+          {
+            "north": "true",
+            "south": "true",
+            "west": "true",
+            "up_west": "false"
+          }
+        ]
+      }
+    },
+    {
+      "apply": {
+        "model": "minecraft:block/iron_bars_post"
+      },
+      "when": {
+        "east": "false",
+        "north": "false",
+        "south": "false",
+        "west": "false"
+      }
+    },
+    {
+      "apply": {
+        "model": "minecraft:block/iron_bars_cap"
+      },
+      "when": {
+        "east": "false",
+        "north": "true",
+        "south": "false",
+        "west": "false"
+      }
+    },
+    {
+      "apply": {
+        "model": "minecraft:block/iron_bars_cap",
+        "y": 90
+      },
+      "when": {
+        "east": "true",
+        "north": "false",
+        "south": "false",
+        "west": "false"
+      }
+    },
+    {
+      "apply": {
+        "model": "minecraft:block/iron_bars_cap_alt"
+      },
+      "when": {
+        "east": "false",
+        "north": "false",
+        "south": "true",
+        "west": "false"
+      }
+    },
+    {
+      "apply": {
+        "model": "minecraft:block/iron_bars_cap_alt",
+        "y": 90
+      },
+      "when": {
+        "east": "false",
+        "north": "false",
+        "south": "false",
+        "west": "true"
+      }
+    },
+    {
+      "apply": {
+        "model": "extension:block/enhanced_bars/iron_bars_side"
+      },
+      "when": {
+        "north": "true"
+      }
+    },
+    {
+      "apply": {
+        "model": "extension:block/enhanced_bars/iron_bars_side_ends_up"
+      },
+      "when": {
+        "north": "true",
+        "up_north": "false"
+      }
+    },
+    {
+      "apply": {
+        "model": "extension:block/enhanced_bars/iron_bars_side_ends_down"
+      },
+      "when": {
+        "north": "true",
+        "down_north": "false"
+      }
+    },
+    {
+      "apply": {
+        "model": "extension:block/enhanced_bars/iron_bars_side",
+        "y": 90
+      },
+      "when": {
+        "east": "true"
+      }
+    },
+    {
+      "apply": {
+        "model": "extension:block/enhanced_bars/iron_bars_side_ends_up",
+        "y": 90
+      },
+      "when": {
+        "east": "true",
+        "up_east": "false"
+      }
+    },
+    {
+      "apply": {
+        "model": "extension:block/enhanced_bars/iron_bars_side_ends_down",
+        "y": 90
+      },
+      "when": {
+        "east": "true",
+        "down_east": "false"
+      }
+    },
+    {
+      "apply": {
+        "model": "extension:block/enhanced_bars/iron_bars_side_alt"
+      },
+      "when": {
+        "south": "true"
+      }
+    },
+    {
+      "apply": {
+        "model": "extension:block/enhanced_bars/iron_bars_side_alt_ends_up"
+      },
+      "when": {
+        "south": "true",
+        "up_south": "false"
+      }
+    },
+    {
+      "apply": {
+        "model": "extension:block/enhanced_bars/iron_bars_side_alt_ends_down"
+      },
+      "when": {
+        "south": "true",
+        "down_south": "false"
+      }
+    },
+    {
+      "apply": {
+        "model": "extension:block/enhanced_bars/iron_bars_side_alt",
+        "y": 90
+      },
+      "when": {
+        "west": "true"
+      }
+    },
+    {
+      "apply": {
+        "model": "extension:block/enhanced_bars/iron_bars_side_alt_ends_up",
+        "y": 90
+      },
+      "when": {
+        "west": "true",
+        "up_west": "false"
+      }
+    },
+    {
+      "apply": {
+        "model": "extension:block/enhanced_bars/iron_bars_side_alt_ends_down",
+        "y": 90
+      },
+      "when": {
+        "west": "true",
+        "down_west": "false"
+      }
+    }
+  ]
+}

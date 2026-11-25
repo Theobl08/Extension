@@ -10,9 +10,11 @@ import net.minecraft.client.data.models.blockstates.*;
 import net.minecraft.client.data.models.model.*;
 import net.minecraft.client.renderer.block.dispatch.SingleVariant;
 import net.minecraft.client.resources.model.sprite.Material;
+import net.minecraft.core.Holder;
 import net.minecraft.data.BlockFamily;
 import net.minecraft.data.PackOutput;
 import net.minecraft.resources.Identifier;
+import net.minecraft.world.item.BlockItem;
 import net.minecraft.world.item.Item;
 import net.minecraft.world.level.block.Block;
 import net.minecraft.world.level.block.Blocks;
@@ -22,12 +24,14 @@ import net.minecraft.world.level.block.state.properties.WoodType;
 import net.neoforged.neoforge.client.model.generators.blockstate.CompositeBlockStateModelBuilder;
 import net.neoforged.neoforge.common.NeoForgeMod;
 import net.theobl.extension.Extension;
+import net.theobl.extension.block.EnhancedIronBarsBlock;
 import net.theobl.extension.block.ModBlocks;
 import net.theobl.extension.block.WoodTypeCollection;
 import net.theobl.extension.item.ModItems;
 
 import java.util.List;
 import java.util.Map;
+import java.util.stream.Stream;
 
 import static net.minecraft.client.data.models.BlockModelGenerators.*;
 
@@ -331,5 +335,16 @@ public class ModModelProvider extends ModelProvider {
             blockModels.blockStateOutput.accept(BlockModelGenerators.createSimpleBlock(block, plainVariant(identifier)));
             return this;
         }
+    }
+
+    @Override
+    protected Stream<? extends Holder<Block>> getKnownBlocks() {
+        return super.getKnownBlocks().filter(holder -> !(holder.value() instanceof EnhancedIronBarsBlock));
+    }
+
+    @Override
+    protected Stream<? extends Holder<Item>> getKnownItems() {
+        return super.getKnownItems()
+                .filter(holder -> !(holder.value() instanceof BlockItem item && item.getBlock() instanceof EnhancedIronBarsBlock));
     }
 }

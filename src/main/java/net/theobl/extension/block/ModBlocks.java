@@ -41,6 +41,8 @@ public class ModBlocks {
 
     private static final List<Block> PLANKS = BuiltInRegistries.BLOCK.stream().filter(block -> ModUtil.name(block).endsWith("planks")).toList();
 
+    public static final DeferredBlock<Block> TEST = registerBlock("polished_iron_bars", EnhancedIronBarsBlock::new, BlockBehaviour.Properties::of);
+
     // Creates a new Block with the id "extension:stone_wall", combining the namespace and path
     public static final DeferredBlock<Block> STONE_WALL = registerWall("stone_wall", () -> Blocks.STONE);
     public static final DeferredBlock<Block> POLISHED_GRANITE_WALL = registerWall("polished_granite_wall", () -> Blocks.POLISHED_GRANITE);

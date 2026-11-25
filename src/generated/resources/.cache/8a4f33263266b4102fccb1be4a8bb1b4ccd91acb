@@ -1,4 +1,4 @@
-// 26.3	2026-10-22T16:09:15.1216216	Registries for Reloadable (extension[1]): [minecraft, extension]
+// 26.3	2026-11-25T15:37:58.3360791	Registries for Reloadable (extension[1]): [minecraft, extension]
 63a45c5a98c25611258a8b7e235c19721cbec0fd data/extension/advancement/recipes/building_blocks/acacia_bookshelf.json
 9a038ede8d7f8a06c8a2a22b4c45fc67a73082f9 data/extension/advancement/recipes/building_blocks/acacia_chiseled_bookshelf.json
 340685fd2c5a916508f72eb45ceb9553b9c7f77d data/extension/advancement/recipes/building_blocks/andesite_bricks.json
@@ -543,6 +543,7 @@ aed558a6da60aacc78d69aa4a927caa977502a44 data/extension/loot_table/blocks/polish
 d34f1069b9e615c25d40c22af201cefda4ba54df data/extension/loot_table/blocks/polished_end_stone_stairs.json
 8cc8835be025e03839d3d651f75a839006f56e26 data/extension/loot_table/blocks/polished_end_stone_wall.json
 4dc81bff129d1c90fcecdd542a5b3a81eb1b3b1c data/extension/loot_table/blocks/polished_granite_wall.json
+4b0c17354eb2bd9dc78f9c7f3ae9b07e405fe133 data/extension/loot_table/blocks/polished_iron_bars.json
 2c9b68e1680b769a2b0d86924f27669c288d88bf data/extension/loot_table/blocks/polished_packed_mud.json
 c670198b652b2ec0a251a73aab405661ec3eb271 data/extension/loot_table/blocks/polished_packed_mud_slab.json
 095a0bde80090dfb48ea6e50dd38713fffef8d6a data/extension/loot_table/blocks/polished_packed_mud_stairs.json
