@@ -15,6 +15,7 @@ import net.theobl.extension.block.entity.ModDecoratedPotPatterns;
 import net.theobl.extension.worldgen.ModBiomeModifiers;
 import net.theobl.extension.worldgen.feature.ModFeatureUtils;
 import net.theobl.extension.worldgen.placement.ModPlacementUtils;
+import net.theobl.extension.worldgen.presets.ModWorldPresets;
 
 import java.util.Collections;
 import java.util.List;
@@ -28,6 +29,7 @@ public class DataGenerators {
                 .add(Registries.FEATURE, ModFeatureUtils::bootstrap)
                 .add(Registries.PLACED_FEATURE, ModPlacementUtils::bootstrap)
                 .add(Registries.BIOME, ModBiomes::bootstrap)
+                .add(Registries.WORLD_PRESET, ModWorldPresets::bootstrap)
                 .add(Registries.DECORATED_POT_PATTERN, ModDecoratedPotPatterns::bootstrap)
                 .add(NeoForgeRegistries.Keys.BIOME_MODIFIERS, ModBiomeModifiers::bootstrap)
                 .lootTable(new LootTableProvider.SubProviderEntry(ModBlockLootTableProvider::new, LootContextParamSets.BLOCK))

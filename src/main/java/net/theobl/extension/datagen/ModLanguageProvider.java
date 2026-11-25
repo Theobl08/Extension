@@ -31,6 +31,7 @@ import net.theobl.extension.item.ModTooltips;
 import net.theobl.extension.item.alchemy.ModPotions;
 import net.theobl.extension.stats.ModStats;
 import net.theobl.extension.util.ModUtil;
+import net.theobl.extension.worldgen.presets.ModWorldPresets;
 import org.jetbrains.annotations.NotNull;
 import org.jspecify.annotations.NullMarked;
 
@@ -162,6 +163,8 @@ public class ModLanguageProvider extends LanguageProvider {
 
         addTranslatableComponent(FletchingTableBlock.CONTAINER_TITLE, "Fletching");
         add(ModStats.INTERACT_WITH_FLETCHING_TABLE.toLanguageKey("stat"), "Interactions with Fletching Table");
+        addKey(ModWorldPresets.SINGLE_BIOME_CAVES, "generator", "Caves");
+        addKey(ModWorldPresets.SINGLE_BIOME_FLOATING_ISLANDS, "generator", "Floating Islands");
     }
 
     private static @NotNull String capitalizeString(String string) {

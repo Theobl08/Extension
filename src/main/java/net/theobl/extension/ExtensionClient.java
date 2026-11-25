@@ -35,6 +35,7 @@ import net.theobl.extension.block.ModBlocks;
 import net.theobl.extension.block.entity.ModBlockEntityType;
 import net.theobl.extension.client.ModModelLayers;
 import net.theobl.extension.client.fluid.ModClientFluidTypeExtensions;
+import net.theobl.extension.client.gui.screens.worldselection.ModPresetEditors;
 import net.theobl.extension.client.particle.ModDripParticle;
 import net.theobl.extension.client.renderer.blockentity.PotionCauldronRenderer;
 import net.theobl.extension.compat.jei.ExtensionJeiPlugin;
@@ -44,6 +45,7 @@ import net.theobl.extension.inventory.FletchingScreen;
 import net.theobl.extension.inventory.ModMenuType;
 import net.theobl.extension.particles.ModParticleTypes;
 import net.theobl.extension.util.ModUtil;
+import net.theobl.extension.worldgen.presets.ModWorldPresets;
 
 import java.util.List;
 import java.util.Optional;
@@ -132,6 +134,12 @@ public class ExtensionClient {
         event.registerEntityRenderer(ModEntityType.POTATO_RAFT.get(), context -> new RaftRenderer(context, ModModelLayers.POTATO_RAFT));
         event.registerEntityRenderer(ModEntityType.POTATO_CHEST_RAFT.get(), context -> new RaftRenderer(context, ModModelLayers.POTATO_CHEST_RAFT));
         event.registerBlockEntityRenderer(ModBlockEntityType.POTION_CAULDRON.get(), context -> new PotionCauldronRenderer());
+    }
+
+    @SubscribeEvent
+    private static void registerPresetEditors(RegisterPresetEditorsEvent event) {
+        event.register(ModWorldPresets.SINGLE_BIOME_CAVES, ModPresetEditors.SINGLE_BIOME_CAVE);
+        event.register(ModWorldPresets.SINGLE_BIOME_FLOATING_ISLANDS, ModPresetEditors.SINGLE_BIOME_FLOATING_ISLANDS);
     }
 
     public static final double BRIGHTNESS_MIN = -1;

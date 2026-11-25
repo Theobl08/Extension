@@ -1,4 +1,4 @@
-// 26.3	2026-10-11T15:09:26.072969	Registries for World (extension[1]): [minecraft, extension]
+// 26.3	2026-11-25T00:35:43.7696775	Registries for World (extension[1]): [minecraft, extension]
 31b09efd7e9ada6a96ffb2cd21354216a6b5e1bd data/extension/decorated_pot_pattern/empty.json
 6a5a5d3350e20feac37fc252e9118b7f9984de95 data/extension/neoforge/biome_modifier/add_orange_shrub.json
 ad0479fa34bb8a74d53c0f67bd30cfde5b0674d0 data/extension/neoforge/biome_modifier/add_yellow_shrub.json
@@ -13,3 +13,5 @@ da6a48c8f346a40a35f894915e1bda71460c82f3 data/extension/worldgen/feature/trees_a
 88a5861d246435cb8ba9f6a5fe7b4b25d62dbeb4 data/extension/worldgen/placed_feature/patch_yellow_shrub.json
 3c72f123091a6629c5dca818ffb21d9b1b466a27 data/extension/worldgen/placed_feature/potato_checked.json
 9d6a5d98c7eb414da634e307712c9cbb95712f98 data/extension/worldgen/placed_feature/trees_arboretum.json
+6dfb52bea6041de50ea7596e9eb283a44b6c591f data/extension/worldgen/world_preset/single_biome_cave.json
+fe3f171ccd964c7e9cfebe65a9f71e2c859130e9 data/extension/worldgen/world_preset/single_biome_floating_islands.json
