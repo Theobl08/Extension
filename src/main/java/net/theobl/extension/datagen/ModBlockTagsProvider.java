@@ -160,23 +160,28 @@ public class ModBlockTagsProvider extends BlockTagsProvider {
         tag(BlockTags.LANTERNS).add(ModBlocks.ENDER_LANTERN).add(ModBlocks.REDSTONE_LANTERN);
 
         tag(BlockTags.SWORD_EFFICIENT).add(ModBlocks.POTATO_FRUIT);
-        tag(BlockTags.LOGS).add(ModBlocks.POTATO_STEM, ModBlocks.POTATO_HYPHAE);
+        tag(BlockTags.LOGS).add(ModBlocks.POTATO_STEM, ModBlocks.POTATO_HYPHAE)
+                .add(ModBlocks.WOODEN_LOG, ModBlocks.WOODEN_WOOD, ModBlocks.STRIPPED_WOODEN_LOG, ModBlocks.STRIPPED_WOODEN_WOOD);
+        tag(BlockItemTags.LOGS_THAT_BURN).add(ModBlocks.WOODEN_LOG, ModBlocks.WOODEN_WOOD, ModBlocks.STRIPPED_WOODEN_LOG, ModBlocks.STRIPPED_WOODEN_WOOD);
         tag(BlockTags.OVERWORLD_NATURAL_LOGS).add(ModBlocks.POTATO_STEM);
         tag(Tags.BlockItems.NATURAL_WOODS).add(ModBlocks.POTATO_HYPHAE);
-        tag(BlockTags.PLANKS).add(ModBlocks.POTATO_PLANKS);
-        tag(BlockTags.WOODEN_STAIRS).add(ModBlocks.POTATO_STAIRS);
-        tag(BlockTags.WOODEN_SLABS).add(ModBlocks.POTATO_SLAB);
-        tag(BlockTags.WOODEN_FENCES).add(ModBlocks.POTATO_FENCE);
-        tag(BlockTags.FENCE_GATES).add(ModBlocks.POTATO_FENCE_GATE);
-        tag(Tags.BlockItems.FENCE_GATES_WOODEN).add(ModBlocks.POTATO_FENCE_GATE);
-        tag(BlockTags.WOODEN_DOORS).add(ModBlocks.POTATO_DOOR);
-        tag(BlockTags.WOODEN_TRAPDOORS).add(ModBlocks.POTATO_TRAPDOOR);
-        tag(BlockTags.WOODEN_PRESSURE_PLATES).add(ModBlocks.POTATO_PRESSURE_PLATE);
-        tag(BlockTags.WOODEN_BUTTONS).add(ModBlocks.POTATO_BUTTON);
-        tag(BlockTags.STANDING_SIGNS).add(ModBlocks.POTATO_SIGN);
-        tag(BlockTags.WALL_SIGNS).add(ModBlocks.POTATO_WALL_SIGN);
-        tag(BlockTags.CEILING_HANGING_SIGNS).add(ModBlocks.POTATO_HANGING_SIGN);
-        tag(BlockTags.WALL_HANGING_SIGNS).add(ModBlocks.POTATO_WALL_HANGING_SIGN);
+        tag(Tags.BlockItems.STRIPPED_LOGS).add(ModBlocks.STRIPPED_WOODEN_LOG);
+        tag(Tags.BlockItems.STRIPPED_WOODS).add(ModBlocks.STRIPPED_WOODEN_WOOD);
+        tag(BlockTags.PLANKS).add(ModBlocks.POTATO_PLANKS, ModBlocks.WOODEN_PLANKS);
+        tag(BlockTags.WOODEN_STAIRS).add(ModBlocks.POTATO_STAIRS, ModBlocks.WOODEN_STAIRS);
+        tag(BlockTags.WOODEN_SLABS).add(ModBlocks.POTATO_SLAB, ModBlocks.WOODEN_SLAB);
+        tag(BlockTags.WOODEN_FENCES).add(ModBlocks.POTATO_FENCE, ModBlocks.WOODEN_FENCE);
+        tag(BlockTags.FENCE_GATES).add(ModBlocks.POTATO_FENCE_GATE, ModBlocks.WOODEN_FENCE_GATE);
+        tag(Tags.BlockItems.FENCE_GATES_WOODEN).add(ModBlocks.POTATO_FENCE_GATE, ModBlocks.WOODEN_FENCE_GATE);
+        tag(BlockTags.WOODEN_DOORS).add(ModBlocks.POTATO_DOOR, ModBlocks.WOODEN_DOOR);
+        tag(BlockTags.WOODEN_TRAPDOORS).add(ModBlocks.POTATO_TRAPDOOR, ModBlocks.WOODEN_TRAPDOOR);
+        tag(BlockTags.WOODEN_PRESSURE_PLATES).add(ModBlocks.POTATO_PRESSURE_PLATE, ModBlocks.WOODEN_PRESSURE_PLATE);
+        tag(BlockTags.WOODEN_BUTTONS).add(ModBlocks.POTATO_BUTTON, ModBlocks.WOODEN_BUTTON);
+        tag(BlockItemTags.WOODEN_SHELVES).addAll(ModBlocks.BLOCKS.getEntries().stream().filter(b -> b.get() instanceof ShelfBlock).toList());
+        tag(BlockTags.STANDING_SIGNS).add(ModBlocks.POTATO_SIGN, ModBlocks.WOODEN_SIGN);
+        tag(BlockTags.WALL_SIGNS).add(ModBlocks.POTATO_WALL_SIGN, ModBlocks.WOODEN_WALL_SIGN);
+        tag(BlockTags.CEILING_HANGING_SIGNS).add(ModBlocks.POTATO_HANGING_SIGN, ModBlocks.WOODEN_HANGING_SIGN);
+        tag(BlockTags.WALL_HANGING_SIGNS).add(ModBlocks.POTATO_WALL_HANGING_SIGN, ModBlocks.WOODEN_WALL_HANGING_SIGN);
 
         tag(BlockTags.BAMBOO_BLOCKS).add(ModBlocks.BAMBOO_WOOD);
 

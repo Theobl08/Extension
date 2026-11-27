@@ -1,0 +1,32 @@
+{
+  "parent": "minecraft:recipes/root",
+  "criteria": {
+    "has_stripped_woods": {
+      "conditions": {
+        "items": [
+          {
+            "items": "#c:stripped_woods"
+          }
+        ]
+      },
+      "trigger": "minecraft:inventory_changed"
+    },
+    "has_the_recipe": {
+      "conditions": {
+        "recipes": "extension:stripped_wooden_wood_from_stripped_woods_stonecutting"
+      },
+      "trigger": "minecraft:recipe_unlocked"
+    }
+  },
+  "requirements": [
+    [
+      "has_the_recipe",
+      "has_stripped_woods"
+    ]
+  ],
+  "rewards": {
+    "recipes": [
+      "extension:stripped_wooden_wood_from_stripped_woods_stonecutting"
+    ]
+  }
+}

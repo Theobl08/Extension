@@ -44,8 +44,8 @@ public class ModItemTagsProvider extends BlockTagCopyingItemTagProvider {
         tag(Tags.Items.BRICKS).add(ModItems.RED_NETHER_BRICK, ModItems.BLUE_NETHER_BRICK);
         tag(Tags.Items.CROPS_NETHER_WART).add(ModItems.BLUE_NETHER_WART);
 
-        tag(ItemTags.BOATS).add(ModItems.POTATO_RAFT);
-        tag(ItemTags.CHEST_BOATS).add(ModItems.POTATO_CHEST_RAFT);
+        tag(ItemTags.BOATS).add(ModItems.POTATO_RAFT, ModItems.WOODEN_BOAT);
+        tag(ItemTags.CHEST_BOATS).add(ModItems.POTATO_CHEST_RAFT, ModItems.WOODEN_CHEST_BOAT);
 
         tag(ItemTags.DECORATED_POT_SHERDS).add(ModItems.EMPTY_POTTERY_SHERD);
         copy(BlockItemTags.LANTERNS);
@@ -54,6 +54,9 @@ public class ModItemTagsProvider extends BlockTagCopyingItemTagProvider {
         copy(BlockItemTags.SAPLINGS);
         copy(BlockItemTags.LOGS);
         copy(Tags.BlockItems.NATURAL_WOODS);
+        copy(Tags.BlockItems.STRIPPED_LOGS);
+        copy(Tags.BlockItems.STRIPPED_WOODS);
+        copy(BlockItemTags.LOGS_THAT_BURN);
         copy(BlockItemTags.PLANKS);
         copy(BlockItemTags.WOODEN_STAIRS);
         copy(BlockItemTags.WOODEN_SLABS);
@@ -64,6 +67,7 @@ public class ModItemTagsProvider extends BlockTagCopyingItemTagProvider {
         copy(BlockItemTags.WOODEN_TRAPDOORS);
         copy(BlockItemTags.WOODEN_PRESSURE_PLATES);
         copy(BlockItemTags.WOODEN_BUTTONS);
+        copy(BlockItemTags.WOODEN_SHELVES);
         copy(BlockItemTags.SIGNS);
         copy(BlockItemTags.HANGING_SIGNS);
 

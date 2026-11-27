@@ -36,7 +36,8 @@
     "OptionInstanceMixin",
     "PistonHeadBlockRendererMixin",
     "PistonHeadRenderStateMixin",
-    "StitcherMixin"
+    "StitcherMixin",
+    "TextureMappingMixin"
   ],
   "injectors": {
     "defaultRequire": 1

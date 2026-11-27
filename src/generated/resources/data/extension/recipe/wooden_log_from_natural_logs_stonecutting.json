@@ -1,0 +1,17 @@
+{
+  "type": "minecraft:stonecutting",
+  "ingredient": {
+    "neoforge:ingredient_type": "neoforge:compound",
+    "children": [
+      "#c:natural_logs",
+      {
+        "neoforge:ingredient_type": "neoforge:block_tag",
+        "tag": "c:natural_logs/overworld"
+      },
+      "#c:natural_logs/nether"
+    ]
+  },
+  "result": {
+    "id": "extension:wooden_log"
+  }
+}

@@ -26,7 +26,7 @@ public class ModEntityTypeTagsProvider extends EntityTypeTagsProvider {
 
     @Override
     protected void addTags(HolderLookup.Provider registries) {
-        this.tag(EntityTypeTags.BOAT).add(ModEntityType.POTATO_RAFT);
-        this.tag(Tags.EntityTypes.BOATS).add(ModEntityType.POTATO_CHEST_RAFT);
+        this.tag(EntityTypeTags.BOAT).add(ModEntityType.POTATO_RAFT, ModEntityType.WOODEN_BOAT);
+        this.tag(Tags.EntityTypes.BOATS).add(ModEntityType.POTATO_CHEST_RAFT, ModEntityType.WOODEN_CHEST_BOAT);
     }
 }

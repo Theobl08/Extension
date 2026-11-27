@@ -32,6 +32,23 @@ public class ModBlockFamilies {
             .recipeUnlockedBy("has_planks")
             .getFamily();
 
+    public static final BlockFamily WOODEN_PLANKS = familyBuilder(ModBlocks.WOODEN_PLANKS)
+            .log(ModBlocks.WOODEN_LOG)
+            .strippedLog(ModBlocks.WOODEN_PLANKS)
+            .button(ModBlocks.WOODEN_BUTTON)
+            .fence(ModBlocks.WOODEN_FENCE)
+            .fenceGate(ModBlocks.WOODEN_FENCE_GATE)
+            .hangingSign(ModBlocks.WOODEN_HANGING_SIGN, ModBlocks.WOODEN_WALL_HANGING_SIGN)
+            .pressurePlate(ModBlocks.WOODEN_PRESSURE_PLATE)
+            .sign(ModBlocks.WOODEN_SIGN, ModBlocks.WOODEN_WALL_SIGN)
+            .slab(ModBlocks.WOODEN_SLAB)
+            .stairs(ModBlocks.WOODEN_STAIRS)
+            .door(ModBlocks.WOODEN_DOOR)
+            .trapdoor(ModBlocks.WOODEN_TRAPDOOR)
+            .recipeGroupPrefix("wooden")
+            .recipeUnlockedBy("has_planks")
+            .getFamily();
+
     public static final BlockFamily POLISHED_PACKED_MUD = familyBuilder(ModBlocks.POLISHED_PACKED_MUD)
             .wall(ModBlocks.POLISHED_PACKED_MUD_WALL)
             .stairs(ModBlocks.POLISHED_PACKED_MUD_STAIRS)

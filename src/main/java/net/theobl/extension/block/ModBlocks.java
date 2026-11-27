@@ -1,11 +1,13 @@
 package net.theobl.extension.block;
 
 import net.minecraft.core.BlockPos;
+import net.minecraft.core.Direction;
 import net.minecraft.core.component.DataComponents;
 import net.minecraft.core.registries.BuiltInRegistries;
 import net.minecraft.util.Util;
+import net.minecraft.world.item.HangingSignItem;
 import net.minecraft.world.item.Item;
-import net.minecraft.world.item.Rarity;
+import net.minecraft.world.item.StandingAndWallBlockItem;
 import net.minecraft.world.item.component.Bees;
 import net.minecraft.world.item.component.BlockItemStateProperties;
 import net.minecraft.world.item.component.ItemContainerContents;
@@ -34,6 +36,7 @@ import java.util.*;
 import java.util.function.Function;
 import java.util.function.Supplier;
 import java.util.function.ToIntFunction;
+import java.util.function.UnaryOperator;
 
 public class ModBlocks {
     // Create a Deferred Register to hold Blocks which will all be registered under the "extension" namespace
@@ -408,7 +411,86 @@ public class ModBlocks {
             p -> new FourLayeredCauldronBlock(p, ExtendedCauldronInteraction.MUSHROOM_STEW),
             () -> BlockBehaviour.Properties.ofFullCopy(Blocks.CAULDRON)
     );
-
+    public static final DeferredBlock<Block> WOODEN_LOG = registerBlock(
+            "wooden_log",
+            RotatedPillarBlock::new,
+            () -> Blocks.logProperties(MapColor.WOOD, MapColor.WOOD, SoundType.WOOD)
+    );
+    public static final DeferredBlock<Block> WOODEN_WOOD = registerBlock(
+            "wooden_wood",
+            RotatedPillarBlock::new,
+            () -> Blocks.logProperties(MapColor.WOOD, MapColor.WOOD, SoundType.WOOD)
+    );
+    public static final DeferredBlock<Block> STRIPPED_WOODEN_LOG = registerBlock(
+            "stripped_wooden_log",
+            RotatedPillarBlock::new,
+            () -> Blocks.logProperties(MapColor.WOOD, MapColor.WOOD, SoundType.WOOD)
+    );
+    public static final DeferredBlock<Block> STRIPPED_WOODEN_WOOD = registerBlock(
+            "stripped_wooden_wood",
+            RotatedPillarBlock::new,
+            () -> Blocks.logProperties(MapColor.WOOD, MapColor.WOOD, SoundType.WOOD)
+    );
+    public static final DeferredBlock<Block> WOODEN_PLANKS = registerBlock(
+            "wooden_planks",
+            Block::new,
+            () -> BlockBehaviour.Properties.ofFullCopy(Blocks.OAK_PLANKS).mapColor(MapColor.WOOD)
+    );
+    public static final DeferredBlock<Block> WOODEN_STAIRS = registerStair("wooden_stairs", WOODEN_PLANKS);
+    public static final DeferredBlock<Block> WOODEN_SLAB = registerSlab("wooden_slab", WOODEN_PLANKS);
+    public static final DeferredBlock<Block> WOODEN_FENCE = registerBlock("wooden_fence", FenceBlock::new, () -> BlockBehaviour.Properties.ofFullCopy(WOODEN_PLANKS.get()));
+    public static final DeferredBlock<Block> WOODEN_FENCE_GATE = registerBlock(
+            "wooden_fence_gate",
+            p -> new FenceGateBlock(ModWoodType.WOODEN, p),
+            () -> BlockBehaviour.Properties.ofFullCopy(WOODEN_PLANKS.get())
+    );
+    public static final DeferredBlock<Block> WOODEN_DOOR = registerBlock(
+            "wooden_door",
+            p -> new DoorBlock(ModWoodType.WOODEN.setType(), p),
+            () -> BlockBehaviour.Properties.ofFullCopy(Blocks.OAK_DOOR).mapColor(MapColor.WOOD)
+    );
+    public static final DeferredBlock<Block> WOODEN_TRAPDOOR = registerBlock(
+            "wooden_trapdoor",
+            p -> new TrapDoorBlock(ModWoodType.WOODEN.setType(), p),
+            () -> BlockBehaviour.Properties.ofFullCopy(Blocks.OAK_TRAPDOOR).mapColor(MapColor.WOOD)
+    );
+    public static final DeferredBlock<Block> WOODEN_PRESSURE_PLATE = registerBlock(
+            "wooden_pressure_plate",
+            p -> new PressurePlateBlock(ModWoodType.WOODEN.setType(), p),
+            () -> BlockBehaviour.Properties.ofFullCopy(Blocks.OAK_PRESSURE_PLATE).mapColor(MapColor.WOOD)
+    );
+    public static final DeferredBlock<Block> WOODEN_BUTTON = registerBlock(
+            "wooden_button",
+            p -> new ButtonBlock(ModWoodType.WOODEN.setType(), 30, p),
+            () -> BlockBehaviour.Properties.ofFullCopy(Blocks.OAK_BUTTON).mapColor(MapColor.WOOD)
+    );
+    public static final DeferredBlock<Block> WOODEN_SHELF = registerBlock(
+            "wooden_shelf",
+            ShelfBlock::new,
+            () -> BlockBehaviour.Properties.ofFullCopy(Blocks.OAK_SHELF).mapColor(MapColor.WOOD)
+    );
+    public static final DeferredBlock<Block> WOODEN_SIGN = BLOCKS.registerBlock(
+            "wooden_sign",
+            p -> new StandingSignBlock(ModWoodType.WOODEN, p),
+            () -> BlockBehaviour.Properties.ofFullCopy(Blocks.OAK_SIGN).mapColor(MapColor.WOOD)
+    );
+    public static final DeferredBlock<Block> WOODEN_WALL_SIGN = BLOCKS.registerBlock(
+            "wooden_wall_sign",
+            p -> new WallSignBlock(ModWoodType.WOODEN, p),
+            () -> wallVariant(WOODEN_SIGN, true)
+    );
+    static { ModItems.ITEMS.registerItem("wooden_sign", p -> new StandingAndWallBlockItem(WOODEN_SIGN.get(), WOODEN_WALL_SIGN.get(), Direction.DOWN, p), Item.Properties::useBlockDescriptionPrefix); }
+    public static final DeferredBlock<Block> WOODEN_HANGING_SIGN = BLOCKS.registerBlock(
+            "wooden_hanging_sign",
+            p -> new CeilingHangingSignBlock(ModWoodType.WOODEN, p),
+            () -> BlockBehaviour.Properties.ofFullCopy(Blocks.OAK_HANGING_SIGN).mapColor(MapColor.WOOD)
+    );
+    public static final DeferredBlock<Block> WOODEN_WALL_HANGING_SIGN = BLOCKS.registerBlock(
+            "wooden_wall_hanging_sign",
+            p -> new WallHangingSignBlock(ModWoodType.WOODEN, p),
+            () -> wallVariant(WOODEN_HANGING_SIGN, true)
+    );
+    static { ModItems.ITEMS.registerItem("wooden_hanging_sign", p -> new HangingSignItem(WOODEN_HANGING_SIGN.get(), WOODEN_WALL_HANGING_SIGN.get(), p), Item.Properties::useBlockDescriptionPrefix); }
     public static final DeferredBlock<Block> POTATO_FRUIT = registerBlock(
             "potato_fruit",
             Block::new,
@@ -671,11 +753,20 @@ public class ModBlocks {
         );
     }
 
-    public static <T extends Block> DeferredBlock<Block> registerStair(String name, DeferredBlock<T> baseBlock) {
+    private static BlockBehaviour.Properties wallVariant(DeferredBlock<?> standingBlock, boolean copyName) {
+        BlockBehaviour.Properties wallProperties = BlockBehaviour.Properties.ofFullCopy(standingBlock.get()).overrideLootTable(standingBlock.get().getLootTable());
+        if (copyName) {
+            wallProperties = wallProperties.overrideDescription(standingBlock.get().getDescriptionId());
+        }
+
+        return wallProperties;
+    }
+
+    private static <T extends Block> DeferredBlock<Block> registerStair(String name, DeferredBlock<T> baseBlock) {
         return registerBlock(name, p -> new StairBlock(baseBlock.get().defaultBlockState(), p), () -> BlockBehaviour.Properties.ofFullCopy(baseBlock.get()));
     }
 
-    public static DeferredBlock<Block> registerStair(String name, Block baseBlock) {
+    private static DeferredBlock<Block> registerStair(String name, Block baseBlock) {
         return registerBlock(name, p -> new StairBlock(baseBlock.defaultBlockState(), p), BlockBehaviour.Properties.ofFullCopy(baseBlock));
     }
 

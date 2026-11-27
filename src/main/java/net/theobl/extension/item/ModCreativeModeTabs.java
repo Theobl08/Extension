@@ -41,6 +41,8 @@ public class ModCreativeModeTabs {
                         }
                         output.accept(ModItems.POTATO_RAFT);
                         output.accept(ModItems.POTATO_CHEST_RAFT);
+                        output.accept(ModItems.WOODEN_BOAT);
+                        output.accept(ModItems.WOODEN_CHEST_BOAT);
                         for (DeferredHolder<Item, ? extends Item> deferredItem : ModItems.ITEMS.getEntries()) {
                             if(!(deferredItem.get() instanceof BlockItem))
                                 acceptWithoutThrowing(output, deferredItem.get());

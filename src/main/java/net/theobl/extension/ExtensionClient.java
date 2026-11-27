@@ -4,8 +4,10 @@ import com.mojang.datafixers.util.Either;
 import com.mojang.serialization.Codec;
 import net.minecraft.client.OptionInstance;
 import net.minecraft.client.color.block.BlockTintSources;
+import net.minecraft.client.model.object.boat.BoatModel;
 import net.minecraft.client.model.object.boat.RaftModel;
 import net.minecraft.client.particle.FlameParticle;
+import net.minecraft.client.renderer.entity.BoatRenderer;
 import net.minecraft.client.renderer.entity.RaftRenderer;
 import net.minecraft.network.chat.Component;
 import net.minecraft.server.packs.PackType;
@@ -125,12 +127,16 @@ public class ExtensionClient {
 
     @SubscribeEvent
     public static void registerLayerDefinitions(EntityRenderersEvent.RegisterLayerDefinitions event) {
+        event.registerLayerDefinition(ModModelLayers.WOODEN_BOAT, BoatModel::createBoatModel);
+        event.registerLayerDefinition(ModModelLayers.WOODEN_CHEST_BOAT, BoatModel::createChestBoatModel);
         event.registerLayerDefinition(ModModelLayers.POTATO_RAFT, RaftModel::createRaftModel);
         event.registerLayerDefinition(ModModelLayers.POTATO_CHEST_RAFT, RaftModel::createChestRaftModel);
     }
 
     @SubscribeEvent
     public static void registerRenderers(EntityRenderersEvent.RegisterRenderers event) {
+        event.registerEntityRenderer(ModEntityType.WOODEN_BOAT.get(), context -> new BoatRenderer(context, ModModelLayers.WOODEN_BOAT));
+        event.registerEntityRenderer(ModEntityType.WOODEN_CHEST_BOAT.get(), context -> new BoatRenderer(context, ModModelLayers.WOODEN_CHEST_BOAT));
         event.registerEntityRenderer(ModEntityType.POTATO_RAFT.get(), context -> new RaftRenderer(context, ModModelLayers.POTATO_RAFT));
         event.registerEntityRenderer(ModEntityType.POTATO_CHEST_RAFT.get(), context -> new RaftRenderer(context, ModModelLayers.POTATO_CHEST_RAFT));
         event.registerBlockEntityRenderer(ModBlockEntityType.POTION_CAULDRON.get(), context -> new PotionCauldronRenderer());

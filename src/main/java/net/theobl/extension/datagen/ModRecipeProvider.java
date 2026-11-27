@@ -12,8 +12,10 @@ import net.minecraft.data.worldgen.BootstrapContext;
 import net.minecraft.resources.ResourceKey;
 import net.minecraft.tags.BlockTags;
 import net.minecraft.tags.ItemTags;
+import net.minecraft.tags.TagKey;
 import net.minecraft.world.flag.FeatureFlagSet;
 import net.minecraft.world.flag.FeatureFlags;
+import net.minecraft.world.item.Item;
 import net.minecraft.world.item.ItemStackTemplate;
 import net.minecraft.world.item.Items;
 import net.minecraft.world.item.crafting.Ingredient;
@@ -23,6 +25,9 @@ import net.minecraft.world.level.block.Block;
 import net.minecraft.world.level.block.Blocks;
 import net.minecraft.world.level.block.state.properties.WoodType;
 import net.neoforged.neoforge.common.Tags;
+import net.neoforged.neoforge.common.crafting.BlockTagIngredient;
+import net.neoforged.neoforge.common.crafting.CompoundIngredient;
+import net.neoforged.neoforge.common.crafting.DifferenceIngredient;
 import net.theobl.extension.Extension;
 import net.theobl.extension.block.ModBlocks;
 import net.theobl.extension.block.WoodTypeCollection;
@@ -337,6 +342,29 @@ public class ModRecipeProvider extends RecipeProvider {
                 )
                 .save(this.output, Extension.asResource("tipped_arrow").toString());
 
+        this.shaped(RecipeCategory.BUILDING_BLOCKS, ModBlocks.WOODEN_PLANKS, 2)
+                .define('#', Items.STICK)
+                .pattern("##")
+                .pattern("##")
+                .unlockedBy(getHasName(Items.STICK), this.has(Items.STICK))
+                .save(this.output);
+        shelf(ModBlocks.WOODEN_SHELF, ModBlocks.WOODEN_PLANKS);
+        woodenBoat(ModItems.WOODEN_BOAT, ModBlocks.WOODEN_PLANKS);
+        chestBoat(ModItems.WOODEN_CHEST_BOAT, ModItems.WOODEN_BOAT);
+
+        // Small Easter eggs recipes
+        SingleItemRecipeBuilder.stonecutting(CompoundIngredient.of(
+                                tag(Tags.BlockItems.NATURAL_LOGS.item()),
+                                new BlockTagIngredient(Tags.BlockItems.OVERWORLD_NATURAL_LOGS.block()).toVanilla(), // We have to add this line because the item tag counterpart is empty
+                                tag(Tags.BlockItems.NETHER_NATURAL_LOGS.item())),
+                        RecipeCategory.BUILDING_BLOCKS, ModBlocks.WOODEN_LOG, 1)
+                .unlockedBy("has_natural_logs", has(Tags.BlockItems.NATURAL_LOGS.item()))
+                .save(output, Extension.MODID + ":" + getItemName(ModBlocks.WOODEN_LOG) + "_from_natural_logs_stonecutting");
+        stonecutterResultFromBase(RecipeCategory.BUILDING_BLOCKS, ModBlocks.WOODEN_WOOD, Tags.BlockItems.NATURAL_WOODS.item());
+        stonecutterResultFromBase(RecipeCategory.BUILDING_BLOCKS, ModBlocks.STRIPPED_WOODEN_LOG, Tags.BlockItems.STRIPPED_LOGS.item());
+        stonecutterResultFromBase(RecipeCategory.BUILDING_BLOCKS, ModBlocks.STRIPPED_WOODEN_WOOD, Tags.BlockItems.STRIPPED_WOODS.item());
+
+
         shelf(ModBlocks.POTATO_SHELF, ModBlocks.POTATO_PLANKS);
         woodenBoat(ModItems.POTATO_RAFT, ModBlocks.POTATO_PLANKS);
         chestBoat(ModItems.POTATO_CHEST_RAFT, ModItems.POTATO_RAFT);
@@ -379,6 +407,12 @@ public class ModRecipeProvider extends RecipeProvider {
         SingleItemRecipeBuilder.stonecutting(Ingredient.of(material), category, result, resultCount)
                 .unlockedBy(getHasName(material), has(material))
                 .save(output, Extension.MODID + ":" + getConversionRecipeName(result, material) + "_stonecutting");
+    }
+
+    protected void stonecutterResultFromBase(RecipeCategory category, ItemLike result, TagKey<Item> material) {
+        SingleItemRecipeBuilder.stonecutting(tag(material), category, result, 1)
+                .unlockedBy("has_" + getName(material), has(material))
+                .save(output, Extension.MODID + ":" + getItemName(result) + "_from_" + getName(material) + "_stonecutting");
     }
 
     protected void fence(Holder<Block> fence, ItemLike material, ItemLike middleItem) {
@@ -551,5 +585,9 @@ public class ModRecipeProvider extends RecipeProvider {
                 childVariantFamily.getVariants().forEach((childVariant, r) -> this.generateStonecutterRecipe(childVariantFamily, childVariant, base));
             }
         }
+    }
+
+    private static String getName(TagKey<?> tagKey) {
+        return tagKey.location().getPath();
     }
 }

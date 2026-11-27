@@ -1,0 +1,19 @@
+{
+  "variants": {
+    "facing=east": {
+      "model": "extension:block/wooden_wall_hanging_sign",
+      "y": 270
+    },
+    "facing=north": {
+      "model": "extension:block/wooden_wall_hanging_sign",
+      "y": 180
+    },
+    "facing=south": {
+      "model": "extension:block/wooden_wall_hanging_sign"
+    },
+    "facing=west": {
+      "model": "extension:block/wooden_wall_hanging_sign",
+      "y": 90
+    }
+  }
+}

@@ -1,0 +1,7 @@
+{
+  "type": "minecraft:stonecutting",
+  "ingredient": "#c:natural_woods",
+  "result": {
+    "id": "extension:wooden_wood"
+  }
+}

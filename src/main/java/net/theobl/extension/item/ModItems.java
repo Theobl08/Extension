@@ -52,6 +52,16 @@ public class ModItems {
             p -> new BucketItem(ModFluids.MUSHROOM_STEW.get(), p),
             p -> p.craftRemainder(Items.BUCKET).stacksTo(1)
     );
+    public static final DeferredItem<Item> WOODEN_BOAT = ITEMS.registerItem(
+            "wooden_boat",
+            p -> new BoatItem(ModEntityType.WOODEN_BOAT.get(), p),
+            p -> p.cookingFuel(ContextIntProviders.COOKING_TIME_BOATS).stacksTo(1)
+    );
+    public static final DeferredItem<Item> WOODEN_CHEST_BOAT = ITEMS.registerItem(
+            "wooden_chest_boat",
+            p -> new BoatItem(ModEntityType.WOODEN_CHEST_BOAT.get(), p),
+            p -> p.cookingFuel(ContextIntProviders.COOKING_TIME_BOATS).stacksTo(1)
+    );
 
     public static final DeferredItem<BlockItem> POTATO_SHELF = ITEMS.registerItem("potato_shelf",
             p -> new BlockItem(ModBlocks.POTATO_SHELF.get(), p), p -> p.rarity(ModEnumProxy.POTATO_RARITY.getValue()).component(DataComponents.CONTAINER, ItemContainerContents.EMPTY).useBlockDescriptionPrefix()

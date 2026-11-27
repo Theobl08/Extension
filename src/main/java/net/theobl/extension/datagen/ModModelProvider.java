@@ -74,6 +74,7 @@ public class ModModelProvider extends ModelProvider {
                 textureMapping.put(TextureSlot.END, TextureMapping.getBlockTexture(ModBlocks.SOUL_SANDSTONE.get(), "_top"));
                 textureMapping.put(TextureSlot.SIDE, TextureMapping.getBlockTexture(ModBlocks.CHISELED_SOUL_SANDSTONE.get()));
             }))
+            .put(ModBlocks.WOODEN_PLANKS.get(), TexturedModel.createAllSame(new Material(Identifier.withDefaultNamespace("painting/back"))))
             .build();
 
     @Override
@@ -95,6 +96,8 @@ public class ModModelProvider extends ModelProvider {
         itemModels.generateFlatItem(ModItems.EMPTY_POTTERY_SHERD.get(), ModelTemplates.FLAT_ITEM);
         itemModels.generateFlatItem(ModItems.BEETROOT_SOUP_BUCKET.get(), ModelTemplates.FLAT_ITEM);
         itemModels.generateFlatItem(ModItems.MUSHROOM_STEW_BUCKET.get(), ModelTemplates.FLAT_ITEM);
+        itemModels.generateFlatItem(ModItems.WOODEN_BOAT.get(), ModelTemplates.FLAT_ITEM);
+        itemModels.generateFlatItem(ModItems.WOODEN_CHEST_BOAT.get(), ModelTemplates.FLAT_ITEM);
         itemModels.generateFlatItem(ModItems.POTATO_RAFT.get(), ModelTemplates.FLAT_ITEM);
         itemModels.generateFlatItem(ModItems.POTATO_CHEST_RAFT.get(), ModelTemplates.FLAT_ITEM);
 
@@ -168,6 +171,11 @@ public class ModModelProvider extends ModelProvider {
         modBlockModels.createLiquidBlock(ModBlocks.MUSHROOM_STEW, Identifier.fromNamespaceAndPath(NeoForgeMod.MOD_ID, "block/milk_still"));
         modBlockModels.createFourLayeredCauldrons(ModBlocks.BEETROOT_SOUP_CAULDRON, Identifier.fromNamespaceAndPath(NeoForgeMod.MOD_ID, "block/milk_still"));
         modBlockModels.createFourLayeredCauldrons(ModBlocks.MUSHROOM_STEW_CAULDRON, Identifier.fromNamespaceAndPath(NeoForgeMod.MOD_ID, "block/milk_still"));
+
+//        blockModels.createTrivialBlock(ModBlocks.WOODEN_PLANKS.get(), _ -> TexturedModel.createAllSame(new Material(Identifier.withDefaultNamespace("painting/back"))));
+        blockModels.createShelf(ModBlocks.WOODEN_SHELF.get(), ModBlocks.WOODEN_PLANKS.get());
+        blockModels.woodProvider(ModBlocks.WOODEN_LOG.get()).logWithHorizontal(ModBlocks.WOODEN_LOG.get()).wood(ModBlocks.WOODEN_WOOD.get());
+        blockModels.woodProvider(ModBlocks.STRIPPED_WOODEN_LOG.get()).logWithHorizontal(ModBlocks.STRIPPED_WOODEN_LOG.get()).wood(ModBlocks.STRIPPED_WOODEN_WOOD.get());
 
         blockModels.createTrivialBlock(ModBlocks.POTATO_FRUIT.get(), TexturedModel.CUBE_BOTTOM_TOP);
         blockModels.createAxisAlignedPillarBlockCustomModel(ModBlocks.POTATO_PEDICULE.get(), plainVariant(ModelLocationUtils.getModelLocation(ModBlocks.POTATO_PEDICULE.get())));

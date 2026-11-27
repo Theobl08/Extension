@@ -115,6 +115,8 @@ public class ModLanguageProvider extends LanguageProvider {
         lang(ModMobEffects.MOB_EFFECTS, MobEffect::getDescriptionId);
         ModPotions.POTIONS.getEntries().forEach(this::addPotion);
 
+        addEntityType(ModEntityType.WOODEN_BOAT, "Wooden Boat");
+        addEntityType(ModEntityType.WOODEN_CHEST_BOAT, "Wooden Boat with Chest");
         addEntityType(ModEntityType.POTATO_RAFT, "Potato Raft");
         addEntityType(ModEntityType.POTATO_CHEST_RAFT, "Potato Raft with Chest");
 

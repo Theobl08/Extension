@@ -1,0 +1,7 @@
+{
+  "type": "minecraft:stonecutting",
+  "ingredient": "#c:stripped_woods",
+  "result": {
+    "id": "extension:stripped_wooden_wood"
+  }
+}

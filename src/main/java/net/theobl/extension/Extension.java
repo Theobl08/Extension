@@ -82,8 +82,6 @@ import net.theobl.extension.worldgen.feature.treedecorators.ModTreeDecoratorType
 import net.theobl.extension.worldgen.feature.trunkplacers.ModTrunkPlacerType;
 import org.slf4j.Logger;
 
-import java.util.List;
-
 // The value here should match an entry in the META-INF/neoforge.mods.toml file
 @Mod(Extension.MODID)
 public class Extension {
@@ -159,9 +157,9 @@ public class Extension {
         event.modify(BlockEntityTypes.CAMPFIRE, ModBlocks.REDSTONE_CAMPFIRE.get());
         event.modify(BlockEntityTypes.CAMPFIRE, ModBlocks.COPPER_CAMPFIRE.get());
         event.modify(BlockEntityTypes.CAMPFIRE, ModBlocks.ENDER_CAMPFIRE.get());
-        event.modify(BlockEntityTypes.SHELF, ModBlocks.POTATO_SHELF.get());
-        event.modify(BlockEntityTypes.SIGN, ModBlocks.POTATO_SIGN.get(), ModBlocks.POTATO_WALL_SIGN.get());
-        event.modify(BlockEntityTypes.HANGING_SIGN, ModBlocks.POTATO_HANGING_SIGN.get(), ModBlocks.POTATO_WALL_HANGING_SIGN.get());
+        event.modify(BlockEntityTypes.SHELF, ModBlocks.POTATO_SHELF.get(), ModBlocks.WOODEN_SHELF.get());
+        event.modify(BlockEntityTypes.SIGN, ModBlocks.POTATO_SIGN.get(), ModBlocks.POTATO_WALL_SIGN.get(), ModBlocks.WOODEN_SIGN.get(), ModBlocks.WOODEN_WALL_SIGN.get());
+        event.modify(BlockEntityTypes.HANGING_SIGN, ModBlocks.POTATO_HANGING_SIGN.get(), ModBlocks.POTATO_WALL_HANGING_SIGN.get(), ModBlocks.WOODEN_HANGING_SIGN.get(), ModBlocks.WOODEN_WALL_HANGING_SIGN.get());
         event.modify(BlockEntityTypes.ENCHANTING_TABLE, ModBlocks.CRYING_ENCHANTING_TABLE.get());
         ModBlocks.BEEHIVES.values().forEach(block -> event.modify(BlockEntityTypes.BEEHIVE, block.get()));
         ModBlocks.CHISELED_BOOKSHELVES.values().forEach(block -> event.modify(BlockEntityTypes.CHISELED_BOOKSHELF, block.get()));

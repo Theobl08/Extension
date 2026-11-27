@@ -1,0 +1,18 @@
+{
+  "type": "minecraft:block",
+  "pools": [
+    {
+      "condition": {
+        "type": "minecraft:survives_explosion"
+      },
+      "entries": [
+        {
+          "type": "minecraft:item",
+          "name": "extension:stripped_wooden_log"
+        }
+      ],
+      "rolls": 1
+    }
+  ],
+  "random_sequence": "extension:blocks/stripped_wooden_log"
+}

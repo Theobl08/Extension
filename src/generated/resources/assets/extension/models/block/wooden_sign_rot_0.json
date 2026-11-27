@@ -1,0 +1,7 @@
+{
+  "parent": "minecraft:block/template_sign_rot_0",
+  "textures": {
+    "all": "extension:block/wooden_sign",
+    "particle": "minecraft:painting/back"
+  }
+}

@@ -1,0 +1,11 @@
+{
+  "type": "minecraft:crafting_shapeless",
+  "category": "redstone",
+  "group": "wooden_button",
+  "ingredients": [
+    "extension:wooden_planks"
+  ],
+  "result": {
+    "id": "extension:wooden_button"
+  }
+}

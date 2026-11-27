@@ -1,0 +1,7 @@
+{
+  "type": "minecraft:stonecutting",
+  "ingredient": "#c:stripped_logs",
+  "result": {
+    "id": "extension:stripped_wooden_log"
+  }
+}

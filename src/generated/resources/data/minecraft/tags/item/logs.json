@@ -1,6 +1,10 @@
 {
   "values": [
     "extension:potato_stem",
-    "extension:potato_hyphae"
+    "extension:potato_hyphae",
+    "extension:wooden_log",
+    "extension:wooden_wood",
+    "extension:stripped_wooden_log",
+    "extension:stripped_wooden_wood"
   ]
 }
