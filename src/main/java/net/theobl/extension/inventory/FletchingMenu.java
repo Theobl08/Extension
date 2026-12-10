@@ -45,7 +45,7 @@ public class FletchingMenu extends AbstractContainerMenu {
         this.level = playerInventory.player.level();
         this.addSlot(new FletchingResultSlot(playerInventory.player, this.craftSlots, this.resultSlots, 0, 124, 35));
         for (int i = 0; i < 3; ++i) {
-            this.addSlot(new Slot(this.craftSlots, i, 48, 17 + i * SLOT_SIZE));
+            this.addSlot(new Slot(this.craftSlots, i, 48, 17 + i * SLOT_SIZE, Slot.Section.INPUT));
         }
         this.addStandardInventorySlots(playerInventory, 8, 84);
     }
@@ -149,19 +149,5 @@ public class FletchingMenu extends AbstractContainerMenu {
     public boolean stillValid(Player player) {
         return access.evaluate((level, pos) ->
                 (level.getBlockState(pos).getBlock() instanceof FletchingTableBlock || level.getBlockState(pos).is(Blocks.FLETCHING_TABLE)) && player.isWithinBlockInteractionRange(pos, 4.0), true);
-    }
-
-    private void addPlayerInventory(Inventory playerInventory) {
-        for (int i = 0; i < 3; ++i) {
-            for (int l = 0; l < 9; ++l) {
-                this.addSlot(new Slot(playerInventory, l + i * 9 + 9, 8 + l * 18, 84 + i * 18));
-            }
-        }
-    }
-
-    private void addPlayerHotbar(Inventory playerInventory) {
-        for (int i = 0; i < 9; ++i) {
-            this.addSlot(new Slot(playerInventory, i, 8 + i * 18, 142));
-        }
     }
 }

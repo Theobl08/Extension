@@ -21,7 +21,7 @@ import net.minecraft.world.InteractionResult;
 import net.minecraft.world.MenuProvider;
 import net.minecraft.world.SimpleMenuProvider;
 import net.minecraft.world.entity.Entity;
-import net.minecraft.world.entity.ai.village.poi.PoiTypes;
+import net.minecraft.world.entity.ai.village.poi.PoiTypeIds;
 import net.minecraft.world.entity.player.Player;
 import net.minecraft.world.inventory.ContainerLevelAccess;
 import net.minecraft.world.item.PotionItem;
@@ -54,7 +54,7 @@ import net.neoforged.neoforge.event.entity.player.UseItemOnBlockEvent;
 import net.neoforged.neoforge.event.level.BlockEvent;
 import net.neoforged.neoforge.event.server.ServerStartingEvent;
 import net.neoforged.neoforge.event.tick.LevelTickEvent;
-import net.neoforged.neoforge.fluids.FluidType;
+import net.neoforged.neoforge.fluids.FluidInstance;
 import net.neoforged.neoforge.fluids.RegisterCauldronFluidContentEvent;
 import net.theobl.extension.block.FletchingTableBlock;
 import net.theobl.extension.block.FourLayeredCauldronBlock;
@@ -63,7 +63,7 @@ import net.theobl.extension.block.entity.ModBlockEntityType;
 import net.theobl.extension.commands.HeldItemNameCommand;
 import net.theobl.extension.effect.ModMobEffects;
 import net.theobl.extension.entity.ModEntityType;
-import net.theobl.extension.fluid.ModFluidTypes;
+//import net.theobl.extension.fluid.ModFluidTypes;
 import net.theobl.extension.fluid.ModFluids;
 import net.theobl.extension.gamerules.ModGameRules;
 import net.theobl.extension.inventory.FletchingMenu;
@@ -110,7 +110,7 @@ public class Extension {
         // Register the Deferred Register to the mod event bus so tabs get registered
         ModCreativeModeTabs.register(modEventBus);
 
-        ModFluidTypes.register(modEventBus);
+//        ModFluidTypes.register(modEventBus);
         ModFluids.register(modEventBus);
 
         ModMenuType.register(modEventBus);
@@ -169,20 +169,20 @@ public class Extension {
     }
 
     private void extendPoiTypes(ExtendPoiTypesEvent event) {
-        event.addBlockToPoi(PoiTypes.LEATHERWORKER, ModBlocks.MILK_CAULDRON.get());
-        event.addBlockToPoi(PoiTypes.LEATHERWORKER, ModBlocks.BEETROOT_SOUP_CAULDRON.get());
-        event.addBlockToPoi(PoiTypes.LEATHERWORKER, ModBlocks.MUSHROOM_STEW_CAULDRON.get());
-        ModBlocks.CARTOGRAPHY_TABLES.values().forEach(block -> event.addBlockToPoi(PoiTypes.CARTOGRAPHER, block.get()));
-        ModBlocks.FLETCHING_TABLES.values().forEach(block -> event.addBlockToPoi(PoiTypes.FLETCHER, block.get()));
-        ModBlocks.BEEHIVES.values().forEach(block -> event.addBlockToPoi(PoiTypes.BEEHIVE, block.get()));
-        ModBlocks.LECTERNS.values().forEach(block -> event.addBlockToPoi(PoiTypes.LIBRARIAN, block.get()));
-        ModBlocks.BARRELS.values().forEach(block -> event.addBlockToPoi(PoiTypes.FISHERMAN, block.get()));
+        event.addBlockToPoi(PoiTypeIds.LEATHERWORKER, ModBlocks.MILK_CAULDRON.get());
+        event.addBlockToPoi(PoiTypeIds.LEATHERWORKER, ModBlocks.BEETROOT_SOUP_CAULDRON.get());
+        event.addBlockToPoi(PoiTypeIds.LEATHERWORKER, ModBlocks.MUSHROOM_STEW_CAULDRON.get());
+        ModBlocks.CARTOGRAPHY_TABLES.values().forEach(block -> event.addBlockToPoi(PoiTypeIds.CARTOGRAPHER, block.get()));
+        ModBlocks.FLETCHING_TABLES.values().forEach(block -> event.addBlockToPoi(PoiTypeIds.FLETCHER, block.get()));
+        ModBlocks.BEEHIVES.values().forEach(block -> event.addBlockToPoi(PoiTypeIds.BEEHIVE, block.get()));
+        ModBlocks.LECTERNS.values().forEach(block -> event.addBlockToPoi(PoiTypeIds.LIBRARIAN, block.get()));
+        ModBlocks.BARRELS.values().forEach(block -> event.addBlockToPoi(PoiTypeIds.FISHERMAN, block.get()));
     }
 
     private void registerCauldronFluidContent(RegisterCauldronFluidContentEvent event) {
-        event.register(ModBlocks.MILK_CAULDRON.get(), NeoForgeMod.MILK.get(), FluidType.BUCKET_VOLUME, null);
-        event.register(ModBlocks.BEETROOT_SOUP_CAULDRON.get(), ModFluids.BEETROOT_SOUP.get(), FluidType.BUCKET_VOLUME, FourLayeredCauldronBlock.LEVEL);
-        event.register(ModBlocks.MUSHROOM_STEW_CAULDRON.get(), ModFluids.MUSHROOM_STEW.get(), FluidType.BUCKET_VOLUME, FourLayeredCauldronBlock.LEVEL);
+        event.register(ModBlocks.MILK_CAULDRON.get(), NeoForgeMod.MILK.get(), FluidInstance.BUCKET_VOLUME, null);
+        event.register(ModBlocks.BEETROOT_SOUP_CAULDRON.get(), ModFluids.BEETROOT_SOUP.get(), FluidInstance.BUCKET_VOLUME, FourLayeredCauldronBlock.LEVEL);
+        event.register(ModBlocks.MUSHROOM_STEW_CAULDRON.get(), ModFluids.MUSHROOM_STEW.get(), FluidInstance.BUCKET_VOLUME, FourLayeredCauldronBlock.LEVEL);
     }
 
     // You can use SubscribeEvent and let the Event Bus discover methods to call

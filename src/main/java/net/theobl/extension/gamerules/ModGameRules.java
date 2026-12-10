@@ -3,6 +3,8 @@ package net.theobl.extension.gamerules;
 import com.mojang.brigadier.arguments.ArgumentType;
 import com.mojang.brigadier.arguments.BoolArgumentType;
 import com.mojang.serialization.Codec;
+import net.minecraft.commands.arguments.BooleanArgument;
+import net.minecraft.commands.arguments.SerializableArgument;
 import net.minecraft.core.registries.BuiltInRegistries;
 import net.minecraft.world.flag.FeatureFlagSet;
 import net.minecraft.world.level.gamerules.*;
@@ -25,7 +27,7 @@ public class ModGameRules {
                 id,
                 category,
                 GameRuleType.BOOL,
-                BoolArgumentType.bool(),
+                BooleanArgument.INSTANCE,
                 Codec.BOOL,
                 defaultValue,
                 FeatureFlagSet.of(),
@@ -38,7 +40,7 @@ public class ModGameRules {
             String id,
             GameRuleCategory category,
             GameRuleType typeHint,
-            ArgumentType<T> argumentType,
+            SerializableArgument.ContextFree<T> argumentType,
             Codec<T> codec,
             T defaultValue,
             FeatureFlagSet requiredFeatures,

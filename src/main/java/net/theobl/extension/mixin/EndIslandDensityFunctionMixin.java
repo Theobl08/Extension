@@ -12,7 +12,7 @@ import org.spongepowered.asm.mixin.injection.Slice;
 @Mixin(EndIslandFunction.class)
 public abstract class EndIslandDensityFunctionMixin {
     @ModifyExpressionValue(method = "getHeightValue", at = @At(value = "INVOKE", target = "Lnet/minecraft/util/Mth;sqrt(F)F"),
-            slice = @Slice(to = @At(value = "INVOKE", target = "Lnet/minecraft/util/Mth;clamp(FFF)F")))
+            slice = @Slice(to = @At(value = "INVOKE", target = "Ljava/lang/Math;clamp(FFF)F")))
     private static float fixMC159283(float value, SimplexNoise simplexNoise, int i, int j) {
         return Mth.sqrt((long) i * (long) i + (long) j * (long) j);
     }

@@ -8,17 +8,17 @@ import net.minecraft.client.renderer.fog.environment.FogEnvironment;
 import net.minecraft.resources.Identifier;
 import net.minecraft.util.ARGB;
 import net.minecraft.world.entity.Entity;
-import net.neoforged.neoforge.client.extensions.common.IClientFluidTypeExtensions;
+import net.neoforged.neoforge.client.extensions.common.IClientFluidExtensions;
 import net.theobl.extension.util.ModUtil;
 import org.joml.Vector4f;
 import org.jspecify.annotations.Nullable;
 
 public final class ModClientFluidTypeExtensions {
-    public static final IClientFluidTypeExtensions BEETROOT_SOUP_FLUID_TYPE_EXTENSION = createSimple(null, ModUtil.BEETROOT_SOUP_COLOR);
-    public static final IClientFluidTypeExtensions MUSHROOM_STEW_SOUP_FLUID_TYPE_EXTENSION = createSimple(null, ModUtil.MUSHROOM_STEW_COLOR);
+    public static final IClientFluidExtensions BEETROOT_SOUP_FLUID_TYPE_EXTENSION = createSimple(null, ModUtil.BEETROOT_SOUP_COLOR);
+    public static final IClientFluidExtensions MUSHROOM_STEW_SOUP_FLUID_TYPE_EXTENSION = createSimple(null, ModUtil.MUSHROOM_STEW_COLOR);
 
-    private static IClientFluidTypeExtensions createSimple(@Nullable Identifier overlayTexture, int fogColor) {
-        return new IClientFluidTypeExtensions() {
+    private static IClientFluidExtensions createSimple(@Nullable Identifier overlayTexture, int fogColor) {
+        return new IClientFluidExtensions() {
             @Override
             public @Nullable Identifier getRenderOverlayTexture(Minecraft mc) {
                 return overlayTexture;

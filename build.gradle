@@ -126,7 +126,7 @@ dependencies {
     // The JEI API is declared for compile time use, while the full JEI artifact is used at runtime
     compileOnly "mezz.jei:jei-${minecraft_version}-common-api:${jei_version}"
     compileOnly "mezz.jei:jei-${minecraft_version}-neoforge-api:${jei_version}"
-    runtimeOnly "mezz.jei:jei-${minecraft_version}-neoforge:${jei_version}"
+//    runtimeOnly "mezz.jei:jei-${minecraft_version}-neoforge:${jei_version}"
 
 //    implementation "maven.modrinth:sodium:mc${minecraft_version}-${sodium_version}-neoforge"
     compileOnly "net.caffeinemc:sodium-neoforge-api:${sodium_version}+mc${minecraft_version}"
@@ -135,7 +135,8 @@ dependencies {
 
     implementation "curse.maven:jade-324717:${jade_version}-sources" // Get both standard jar and sources jar, see https://cursemaven.com/test/324717/8326243-sources
 
-    implementation "maven.modrinth:lithostitched:${lithostitched_version}-neoforge-${minecraft_version}"
+//    implementation "maven.modrinth:lithostitched:${lithostitched_version}-neoforge-${minecraft_version}"
+    compileOnly "maven.modrinth:lithostitched:${lithostitched_version}-neoforge-26.3"
 
     // Example mod dependency using a mod jar from ./libs with a flat dir repository
     // This maps to ./libs/coolmod-${mc_version}-${coolmod_version}.jar

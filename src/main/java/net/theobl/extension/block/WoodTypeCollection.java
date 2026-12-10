@@ -4,6 +4,7 @@ import com.google.common.collect.ImmutableList;
 import net.minecraft.core.registries.BuiltInRegistries;
 import net.minecraft.world.level.block.Block;
 import net.minecraft.world.level.block.Blocks;
+import net.minecraft.world.level.block.Group;
 import net.minecraft.world.level.block.state.BlockBehaviour;
 import net.minecraft.world.level.block.state.properties.WoodType;
 import net.neoforged.neoforge.registries.DeferredBlock;
@@ -16,7 +17,7 @@ import java.util.function.Function;
 
 public record WoodTypeCollection<T>(
         T oak, T spruce, T birch, T jungle, T acacia, T dark_oak, T crimson, T warped, T mangrove, T bamboo, T cherry, T pale_oak, T poplar
-) {
+) implements Group<T> {
     public static final WoodTypeCollection<WoodType> TYPES = new WoodTypeCollection<>(
             WoodType.OAK,
             WoodType.SPRUCE,

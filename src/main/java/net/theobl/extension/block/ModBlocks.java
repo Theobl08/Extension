@@ -3,6 +3,7 @@ package net.theobl.extension.block;
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.Direction;
 import net.minecraft.core.component.DataComponents;
+import net.minecraft.core.particles.SimpleParticleType;
 import net.minecraft.core.registries.BuiltInRegistries;
 import net.minecraft.util.Util;
 import net.minecraft.world.item.HangingSignItem;
@@ -13,6 +14,7 @@ import net.minecraft.world.item.component.BlockItemStateProperties;
 import net.minecraft.world.item.component.ItemContainerContents;
 import net.minecraft.world.level.BlockGetter;
 import net.minecraft.world.level.block.*;
+import net.minecraft.world.level.block.sounds.BlockSoundSets;
 import net.minecraft.world.level.block.state.BlockBehaviour;
 import net.minecraft.world.level.block.state.BlockState;
 import net.minecraft.world.level.block.state.properties.BlockSetType;
@@ -225,7 +227,7 @@ public class ModBlocks {
     public static final DeferredBlock<Block> ENDER_TORCH = BLOCKS.registerBlock(
             "ender_torch",
             p -> new TorchBlock(ModParticleTypes.ENDER_FIRE_FLAME.get(), p),
-            () -> BlockBehaviour.Properties.of().noCollision().instabreak().lightLevel(_ -> 14).sound(SoundType.WOOD).pushReaction(PushReaction.POPPED)
+            () -> BlockBehaviour.Properties.of().noCollision().instabreak().lightLevel(_ -> 14).sound(BlockSoundSets.WOOD).pushReaction(PushReaction.POPPED)
     );
     public static final DeferredBlock<Block> ENDER_WALL_TORCH = BLOCKS.registerBlock(
             "ender_wall_torch",
@@ -236,7 +238,7 @@ public class ModBlocks {
                     .noCollision()
                     .instabreak()
                     .lightLevel(_ -> 14)
-                    .sound(SoundType.WOOD)
+                    .sound(BlockSoundSets.WOOD)
                     .pushReaction(PushReaction.POPPED)
     );
 
@@ -319,7 +321,7 @@ public class ModBlocks {
     );
     public static final Map<WoodType, DeferredBlock<Block>> CHISELED_BOOKSHELVES = registerVanillaBlockVariants(
             "chiseled_bookshelf",
-            p -> new ChiseledBookShelfBlock(p.sound(SoundType.CHISELED_BOOKSHELF)),
+            p -> new ChiseledBookShelfBlock(p.sound(BlockSoundSets.CHISELED_BOOKSHELF)),
             Blocks.CHISELED_BOOKSHELF, WoodType.OAK,
             () -> new Item.Properties().component(DataComponents.CONTAINER, ItemContainerContents.EMPTY).cookingFuel(ContextIntProviders.COOKING_TIME_WOOD_BLOCKS)
     );
@@ -414,22 +416,22 @@ public class ModBlocks {
     public static final DeferredBlock<Block> WOODEN_LOG = registerBlock(
             "wooden_log",
             RotatedPillarBlock::new,
-            () -> Blocks.logProperties(MapColor.WOOD, MapColor.WOOD, SoundType.WOOD)
+            () -> Blocks.logProperties(MapColor.WOOD, MapColor.WOOD, BlockSoundSets.WOOD)
     );
     public static final DeferredBlock<Block> WOODEN_WOOD = registerBlock(
             "wooden_wood",
             RotatedPillarBlock::new,
-            () -> Blocks.logProperties(MapColor.WOOD, MapColor.WOOD, SoundType.WOOD)
+            () -> Blocks.logProperties(MapColor.WOOD, MapColor.WOOD, BlockSoundSets.WOOD)
     );
     public static final DeferredBlock<Block> STRIPPED_WOODEN_LOG = registerBlock(
             "stripped_wooden_log",
             RotatedPillarBlock::new,
-            () -> Blocks.logProperties(MapColor.WOOD, MapColor.WOOD, SoundType.WOOD)
+            () -> Blocks.logProperties(MapColor.WOOD, MapColor.WOOD, BlockSoundSets.WOOD)
     );
     public static final DeferredBlock<Block> STRIPPED_WOODEN_WOOD = registerBlock(
             "stripped_wooden_wood",
             RotatedPillarBlock::new,
-            () -> Blocks.logProperties(MapColor.WOOD, MapColor.WOOD, SoundType.WOOD)
+            () -> Blocks.logProperties(MapColor.WOOD, MapColor.WOOD, BlockSoundSets.WOOD)
     );
     public static final DeferredBlock<Block> WOODEN_PLANKS = registerBlock(
             "wooden_planks",
@@ -497,7 +499,7 @@ public class ModBlocks {
             () -> BlockBehaviour.Properties.of()
                     .mapColor(MapColor.PLANT)
                     .strength(1.0F)
-                    .sound(SoundType.NETHER_WOOD)
+                    .sound(BlockSoundSets.NETHER_WOOD)
                     .pushReaction(PushReaction.POPPED)
                     .lightLevel(blockstate -> 15),
             () -> new Item.Properties()
@@ -510,7 +512,7 @@ public class ModBlocks {
             () -> BlockBehaviour.Properties.of()
                     .mapColor(MapColor.PLANT)
                     .strength(0.2F)
-                    .sound(SoundType.NETHER_WOOD)
+                    .sound(BlockSoundSets.NETHER_WOOD)
                     .pushReaction(PushReaction.POPPED),
             () -> new Item.Properties()
                     .rarity(ModEnumProxy.POTATO_RARITY.getValue())
@@ -521,7 +523,7 @@ public class ModBlocks {
             p -> new SaplingBlock(ModTreeGrower.POTATO, p),
             () -> BlockBehaviour.Properties.of()
                     .mapColor(MapColor.TERRACOTTA_WHITE)
-                    .sound(SoundType.NETHER_SPROUTS)
+                    .sound(BlockSoundSets.NETHER_SPROUTS)
                     .noOcclusion()
                     .randomTicks()
                     .instabreak()
@@ -544,7 +546,7 @@ public class ModBlocks {
                     .mapColor(MapColor.PLANT)
                     .strength(0.2F)
                     .randomTicks()
-                    .sound(SoundType.GRASS)
+                    .sound(BlockSoundSets.GRASS)
                     .noOcclusion()
                     .isValidSpawn(Blocks::ocelotOrParrot)
                     .isSuffocating(ModBlocks::never)
@@ -562,7 +564,7 @@ public class ModBlocks {
                     .mapColor(MapColor.EMERALD)
                     .instrument(NoteBlockInstrument.BASS)
                     .strength(2.0F)
-                    .sound(SoundType.STEM),
+                    .sound(BlockSoundSets.STEM),
             () -> new Item.Properties()
                     .rarity(ModEnumProxy.POTATO_RARITY.getValue())
                     .compostable(ContextIntProviders.COMPOSTABLE_LOW)
@@ -574,7 +576,7 @@ public class ModBlocks {
                     .mapColor(MapColor.EMERALD)
                     .instrument(NoteBlockInstrument.BASS)
                     .strength(2.0F)
-                    .sound(SoundType.STEM),
+                    .sound(BlockSoundSets.STEM),
             () -> new Item.Properties().rarity(ModEnumProxy.POTATO_RARITY.getValue())
     );
     public static final DeferredBlock<Block> POTATO_PLANKS = registerBlock(
@@ -584,7 +586,7 @@ public class ModBlocks {
                     .mapColor(MapColor.EMERALD)
                     .instrument(NoteBlockInstrument.BASS)
                     .strength(2.0F, 3.0F)
-                    .sound(SoundType.NETHER_WOOD),
+                    .sound(BlockSoundSets.NETHER_WOOD),
             () -> new Item.Properties().rarity(ModEnumProxy.POTATO_RARITY.getValue())
     );
     public static final DeferredBlock<Block> POTATO_STAIRS = registerBlock(
@@ -600,7 +602,7 @@ public class ModBlocks {
                     .mapColor(POTATO_PLANKS.get().defaultMapColor())
                     .instrument(NoteBlockInstrument.BASS)
                     .strength(2.0F, 3.0F)
-                    .sound(SoundType.NETHER_WOOD),
+                    .sound(BlockSoundSets.NETHER_WOOD),
             () -> new Item.Properties().rarity(ModEnumProxy.POTATO_RARITY.getValue())
     );
     public static final DeferredBlock<Block> POTATO_FENCE = registerBlock(
@@ -610,7 +612,7 @@ public class ModBlocks {
                     .mapColor(POTATO_PLANKS.get().defaultMapColor())
                     .instrument(NoteBlockInstrument.BASS)
                     .strength(2.0F, 3.0F)
-                    .sound(SoundType.NETHER_WOOD),
+                    .sound(BlockSoundSets.NETHER_WOOD),
             () -> new Item.Properties().rarity(ModEnumProxy.POTATO_RARITY.getValue())
     );
     public static final DeferredBlock<Block> POTATO_FENCE_GATE = registerBlock(
@@ -672,7 +674,7 @@ public class ModBlocks {
             () -> BlockBehaviour.Properties.of()
                     .mapColor(POTATO_PLANKS.get().defaultMapColor())
                     .instrument(NoteBlockInstrument.BASS)
-                    .sound(SoundType.SHELF)
+                    .sound(BlockSoundSets.SHELF)
                     .ignitedByLava()
                     .strength(2.0F, 3.0F)
     );
@@ -744,7 +746,7 @@ public class ModBlocks {
                                 factory,
                                 BlockBehaviour.Properties.ofFullCopy(vanillaBlock)
                                         .mapColor(WoodTypeCollection.PLANKS.pick(woodType).defaultMapColor())
-                                        .sound(woodType.soundType()),
+                                        .sound(woodType.blockSoundSet()),
                                 itemProperties
                                 )
                         );

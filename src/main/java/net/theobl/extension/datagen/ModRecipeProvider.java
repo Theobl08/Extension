@@ -183,7 +183,7 @@ public class ModRecipeProvider extends RecipeProvider {
                 .define('N', Items.NETHER_BRICK)
                 .pattern("NW")
                 .pattern("WN")
-                .unlockedBy("has_blue_nether_wart", has(ModItems.BLUE_NETHER_WART))
+                .unlockedBy("has_blue_nether_wart", has((ItemLike) ModItems.BLUE_NETHER_WART))
                 .save(output);
         fence(ModBlocks.BLUE_NETHER_BRICK_FENCE, ModBlocks.BLUE_NETHER_BRICKS, ModItems.BLUE_NETHER_BRICK);
 

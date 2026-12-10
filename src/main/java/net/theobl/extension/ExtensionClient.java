@@ -4,6 +4,7 @@ import com.mojang.datafixers.util.Either;
 import com.mojang.serialization.Codec;
 import net.minecraft.client.OptionInstance;
 import net.minecraft.client.color.block.BlockTintSources;
+import net.minecraft.client.gui.screens.worldselection.PresetEditor;
 import net.minecraft.client.model.object.boat.BoatModel;
 import net.minecraft.client.model.object.boat.RaftModel;
 import net.minecraft.client.particle.FlameParticle;
@@ -21,6 +22,7 @@ import net.minecraft.world.item.Items;
 import net.minecraft.world.level.block.Blocks;
 import net.minecraft.world.level.block.state.BlockState;
 import net.neoforged.api.distmarker.Dist;
+import net.neoforged.bus.api.IEventBus;
 import net.neoforged.bus.api.SubscribeEvent;
 import net.neoforged.fml.ModContainer;
 import net.neoforged.fml.ModList;
@@ -31,8 +33,11 @@ import net.neoforged.neoforge.client.event.*;
 import net.neoforged.neoforge.client.extensions.common.RegisterClientExtensionsEvent;
 import net.neoforged.neoforge.client.gui.ConfigurationScreen;
 import net.neoforged.neoforge.client.gui.IConfigScreenFactory;
+import net.neoforged.neoforge.client.registries.DependentDeferredRegister;
+import net.neoforged.neoforge.client.registries.NeoForgeClientRegistries;
 import net.neoforged.neoforge.common.NeoForge;
 import net.neoforged.neoforge.event.AddPackFindersEvent;
+import net.neoforged.neoforge.registries.DeferredRegister;
 import net.theobl.extension.block.ModBlocks;
 import net.theobl.extension.block.entity.ModBlockEntityType;
 import net.theobl.extension.client.ModModelLayers;
@@ -42,7 +47,7 @@ import net.theobl.extension.client.particle.ModDripParticle;
 import net.theobl.extension.client.renderer.blockentity.PotionCauldronRenderer;
 import net.theobl.extension.compat.jei.ExtensionJeiPlugin;
 import net.theobl.extension.entity.ModEntityType;
-import net.theobl.extension.fluid.ModFluidTypes;
+import net.theobl.extension.fluid.ModFluids;
 import net.theobl.extension.inventory.FletchingScreen;
 import net.theobl.extension.inventory.ModMenuType;
 import net.theobl.extension.particles.ModParticleTypes;
@@ -57,13 +62,24 @@ import java.util.Optional;
 // You can use EventBusSubscriber to automatically register all static methods in the class annotated with @SubscribeEvent
 @EventBusSubscriber(modid = Extension.MODID, value = Dist.CLIENT)
 public class ExtensionClient {
-    public ExtensionClient(ModContainer modContainer) {
+    public static final DependentDeferredRegister.BlockEntityRenderers BLOCK_ENTITY_RENDERERS = DependentDeferredRegister.createBlockEntityRenderers(Extension.MODID);
+    public static final DependentDeferredRegister.EntityRenderers ENTITY_RENDERERS = DependentDeferredRegister.createEntityRenderers(Extension.MODID);
+    public static final DependentDeferredRegister.MenuScreen MENU_SCREENS = DependentDeferredRegister.createMenuScreens(Extension.MODID);
+    public static final DependentDeferredRegister.ParticleProviders PARTICLE_PROVIDERS = DependentDeferredRegister.createParticleProviders(Extension.MODID);
+    public static final DeferredRegister<PresetEditor> WORLD_PRESET_EDITORS = DeferredRegister.create(NeoForgeClientRegistries.Keys.WORLD_PRESET_EDITOR, Extension.MODID);
+
+    public ExtensionClient(IEventBus modEventBus, ModContainer modContainer) {
         // This will use NeoForge's ConfigurationScreen to display this mod's configs
         modContainer.registerExtensionPoint(IConfigScreenFactory.class, ConfigurationScreen::new);
         if(ModList.get().isLoaded("jei")) {
             NeoForge.EVENT_BUS.addListener(ExtensionJeiPlugin::recipesReceived);
             NeoForge.EVENT_BUS.addListener(ExtensionJeiPlugin::clientLogOut);
         }
+
+        registerRenderers(modEventBus);
+        registerMenuScreens(modEventBus);
+        registerParticleProviders(modEventBus);
+        registerPresetEditors(modEventBus);
     }
 
     @SubscribeEvent
@@ -71,16 +87,16 @@ public class ExtensionClient {
         // Some client setup code
     }
 
-    @SubscribeEvent
-    public static void registerMenuScreens(RegisterMenuScreensEvent event) {
-        event.register(ModMenuType.FLETCHING.get(), FletchingScreen::new);
+    public static void registerMenuScreens(IEventBus eventBus) {
+        MENU_SCREENS.registerScreen(ModMenuType.FLETCHING, FletchingScreen::new);
+        MENU_SCREENS.register(eventBus);
     }
 
     @SubscribeEvent
     public static void registerClientExtension(RegisterClientExtensionsEvent event) {
         // Fix https://bugs.mojang.com/browse/MC/issues/MC-132734
-        event.registerFluidType(ModClientFluidTypeExtensions.BEETROOT_SOUP_FLUID_TYPE_EXTENSION, ModFluidTypes.BEETROOT_SOUP_TYPE);
-        event.registerFluidType(ModClientFluidTypeExtensions.MUSHROOM_STEW_SOUP_FLUID_TYPE_EXTENSION, ModFluidTypes.MUSHROOM_STEW_TYPE);
+        event.registerFluid(ModClientFluidTypeExtensions.BEETROOT_SOUP_FLUID_TYPE_EXTENSION, ModFluids.BEETROOT_SOUP);
+        event.registerFluid(ModClientFluidTypeExtensions.MUSHROOM_STEW_SOUP_FLUID_TYPE_EXTENSION, ModFluids.MUSHROOM_STEW);
     }
 
     @SubscribeEvent
@@ -114,15 +130,15 @@ public class ExtensionClient {
             event.setCanceled(true);
     }
 
-    @SubscribeEvent
-    public static void registerParticleProviders(RegisterParticleProvidersEvent event) {
-        event.registerSpriteSet(ModParticleTypes.ENDER_FIRE_FLAME.get(), FlameParticle.Provider::new);
-        event.registerSpriteSet(ModParticleTypes.LANDING_BEETROOT_SOUP.get(), ModDripParticle.BeetrootSoupLandProvider::new);
-        event.registerSpriteSet(ModParticleTypes.DRIPPING_DRIPSTONE_BEETROOT_SOUP.get(), ModDripParticle.DripstoneBeetrootSoupHangProvider::new);
-        event.registerSpriteSet(ModParticleTypes.FALLING_DRIPSTONE_BEETROOT_SOUP.get(), ModDripParticle.DripstoneBeetrootSoupFallProvider::new);
-        event.registerSpriteSet(ModParticleTypes.LANDING_MUSHROOM_STEW.get(), ModDripParticle.MushroomStewLandProvider::new);
-        event.registerSpriteSet(ModParticleTypes.DRIPPING_DRIPSTONE_MUSHROOM_STEW.get(), ModDripParticle.DripstoneMushroomStewHangProvider::new);
-        event.registerSpriteSet(ModParticleTypes.FALLING_DRIPSTONE_MUSHROOM_STEW.get(), ModDripParticle.DripstoneMushroomStewFallProvider::new);
+    public static void registerParticleProviders(IEventBus eventBus) {
+        PARTICLE_PROVIDERS.registerSpriteRegistration(ModParticleTypes.ENDER_FIRE_FLAME, FlameParticle.Provider::new);
+        PARTICLE_PROVIDERS.registerSpriteRegistration(ModParticleTypes.LANDING_BEETROOT_SOUP, ModDripParticle.BeetrootSoupLandProvider::new);
+        PARTICLE_PROVIDERS.registerSpriteRegistration(ModParticleTypes.DRIPPING_DRIPSTONE_BEETROOT_SOUP, ModDripParticle.DripstoneBeetrootSoupHangProvider::new);
+        PARTICLE_PROVIDERS.registerSpriteRegistration(ModParticleTypes.FALLING_DRIPSTONE_BEETROOT_SOUP, ModDripParticle.DripstoneBeetrootSoupFallProvider::new);
+        PARTICLE_PROVIDERS.registerSpriteRegistration(ModParticleTypes.LANDING_MUSHROOM_STEW, ModDripParticle.MushroomStewLandProvider::new);
+        PARTICLE_PROVIDERS.registerSpriteRegistration(ModParticleTypes.DRIPPING_DRIPSTONE_MUSHROOM_STEW, ModDripParticle.DripstoneMushroomStewHangProvider::new);
+        PARTICLE_PROVIDERS.registerSpriteRegistration(ModParticleTypes.FALLING_DRIPSTONE_MUSHROOM_STEW, ModDripParticle.DripstoneMushroomStewFallProvider::new);
+        PARTICLE_PROVIDERS.register(eventBus);
     }
 
     @SubscribeEvent
@@ -133,19 +149,20 @@ public class ExtensionClient {
         event.registerLayerDefinition(ModModelLayers.POTATO_CHEST_RAFT, RaftModel::createChestRaftModel);
     }
 
-    @SubscribeEvent
-    public static void registerRenderers(EntityRenderersEvent.RegisterRenderers event) {
-        event.registerEntityRenderer(ModEntityType.WOODEN_BOAT.get(), context -> new BoatRenderer(context, ModModelLayers.WOODEN_BOAT));
-        event.registerEntityRenderer(ModEntityType.WOODEN_CHEST_BOAT.get(), context -> new BoatRenderer(context, ModModelLayers.WOODEN_CHEST_BOAT));
-        event.registerEntityRenderer(ModEntityType.POTATO_RAFT.get(), context -> new RaftRenderer(context, ModModelLayers.POTATO_RAFT));
-        event.registerEntityRenderer(ModEntityType.POTATO_CHEST_RAFT.get(), context -> new RaftRenderer(context, ModModelLayers.POTATO_CHEST_RAFT));
-        event.registerBlockEntityRenderer(ModBlockEntityType.POTION_CAULDRON.get(), context -> new PotionCauldronRenderer());
+    public static void registerRenderers(IEventBus eventBus) {
+        ENTITY_RENDERERS.registerRenderer(ModEntityType.WOODEN_BOAT, context -> new BoatRenderer(context, ModModelLayers.WOODEN_BOAT));
+        ENTITY_RENDERERS.registerRenderer(ModEntityType.WOODEN_CHEST_BOAT, context -> new BoatRenderer(context, ModModelLayers.WOODEN_CHEST_BOAT));
+        ENTITY_RENDERERS.registerRenderer(ModEntityType.POTATO_RAFT, context -> new RaftRenderer(context, ModModelLayers.POTATO_RAFT));
+        ENTITY_RENDERERS.registerRenderer(ModEntityType.POTATO_CHEST_RAFT, context -> new RaftRenderer(context, ModModelLayers.POTATO_CHEST_RAFT));
+        BLOCK_ENTITY_RENDERERS.registerRenderer(ModBlockEntityType.POTION_CAULDRON, context -> new PotionCauldronRenderer());
+        BLOCK_ENTITY_RENDERERS.register(eventBus);
+        ENTITY_RENDERERS.register(eventBus);
     }
 
-    @SubscribeEvent
-    private static void registerPresetEditors(RegisterPresetEditorsEvent event) {
-        event.register(ModWorldPresets.SINGLE_BIOME_CAVES, ModPresetEditors.SINGLE_BIOME_CAVE);
-        event.register(ModWorldPresets.SINGLE_BIOME_FLOATING_ISLANDS, ModPresetEditors.SINGLE_BIOME_FLOATING_ISLANDS);
+    private static void registerPresetEditors(IEventBus eventBus) {
+        WORLD_PRESET_EDITORS.register(ModWorldPresets.SINGLE_BIOME_CAVES.identifier().getPath(), () -> ModPresetEditors.SINGLE_BIOME_CAVE);
+        WORLD_PRESET_EDITORS.register(ModWorldPresets.SINGLE_BIOME_FLOATING_ISLANDS.identifier().getPath(), () -> ModPresetEditors.SINGLE_BIOME_FLOATING_ISLANDS);
+        WORLD_PRESET_EDITORS.register(eventBus);
     }
 
     public static final double BRIGHTNESS_MIN = -1;

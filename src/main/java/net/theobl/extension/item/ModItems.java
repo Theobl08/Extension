@@ -2,6 +2,7 @@ package net.theobl.extension.item;
 
 import net.minecraft.core.Direction;
 import net.minecraft.core.component.DataComponents;
+import net.minecraft.core.dispenser.DispenseBehaviorIds;
 import net.minecraft.world.entity.EntityTypes;
 import net.minecraft.world.food.Foods;
 import net.minecraft.world.item.*;
@@ -22,7 +23,8 @@ public class ModItems {
     public static final DeferredRegister.Items ITEMS = DeferredRegister.createItems(Extension.MODID);
 
     public static final DeferredItem<Item> SPAWNER_MINECART = ITEMS.registerItem("spawner_minecart",
-            properties -> new MinecartItem(EntityTypes.SPAWNER_MINECART, properties.stacksTo(1)));
+            MinecartItem::new,
+            p -> p.stacksTo(1).spawns(EntityTypes.SPAWNER_MINECART).dispensed(DispenseBehaviorIds.MINECART));
 
     public static final DeferredItem<Item> RED_NETHER_BRICK = ITEMS.registerSimpleItem("red_nether_brick");
 
@@ -40,27 +42,27 @@ public class ModItems {
             "empty_pottery_sherd", p -> p.rarity(Rarity.UNCOMMON).potPattern(ModDecoratedPotPatterns.EMPTY));
 
     public static final DeferredItem<Item> ILLUSIONER_SPAWN_EGG = ITEMS.registerItem("illusioner_spawn_egg",
-            SpawnEggItem::new, p -> p.spawnEgg(EntityTypes.ILLUSIONER));
+            SpawnEggItem::new, p -> p.spawns(EntityTypes.ILLUSIONER).dispensed(DispenseBehaviorIds.SPAWN_EGG));
 
     public static final DeferredItem<Item> BEETROOT_SOUP_BUCKET = ITEMS.registerItem(
             "beetroot_soup_bucket",
             p -> new BucketItem(ModFluids.BEETROOT_SOUP.get(), p),
-            p -> p.craftRemainder(Items.BUCKET).stacksTo(1)
+            p -> p.craftRemainder(Items.BUCKET).stacksTo(1).dispensed(DispenseBehaviorIds.FILLED_BUCKET)
     );
     public static final DeferredItem<Item> MUSHROOM_STEW_BUCKET = ITEMS.registerItem(
             "mushroom_stew_bucket",
             p -> new BucketItem(ModFluids.MUSHROOM_STEW.get(), p),
-            p -> p.craftRemainder(Items.BUCKET).stacksTo(1)
+            p -> p.craftRemainder(Items.BUCKET).stacksTo(1).dispensed(DispenseBehaviorIds.FILLED_BUCKET)
     );
     public static final DeferredItem<Item> WOODEN_BOAT = ITEMS.registerItem(
             "wooden_boat",
-            p -> new BoatItem(ModEntityType.WOODEN_BOAT.get(), p),
-            p -> p.cookingFuel(ContextIntProviders.COOKING_TIME_BOATS).stacksTo(1)
+            BoatItem::new,
+            p -> p.cookingFuel(ContextIntProviders.COOKING_TIME_BOATS).stacksTo(1).spawns(ModEntityType.WOODEN_BOAT.get()).dispensed(DispenseBehaviorIds.BOAT)
     );
     public static final DeferredItem<Item> WOODEN_CHEST_BOAT = ITEMS.registerItem(
             "wooden_chest_boat",
-            p -> new BoatItem(ModEntityType.WOODEN_CHEST_BOAT.get(), p),
-            p -> p.cookingFuel(ContextIntProviders.COOKING_TIME_BOATS).stacksTo(1)
+            BoatItem::new,
+            p -> p.cookingFuel(ContextIntProviders.COOKING_TIME_BOATS).stacksTo(1).spawns(ModEntityType.WOODEN_CHEST_BOAT.get()).dispensed(DispenseBehaviorIds.BOAT)
     );
 
     public static final DeferredItem<BlockItem> POTATO_SHELF = ITEMS.registerItem("potato_shelf",
@@ -85,9 +87,15 @@ public class ModItems {
                     .useBlockDescriptionPrefix()
                     .signText()
     );
-    public static final DeferredItem<Item> POTATO_RAFT = ITEMS.registerItem("potato_raft", p -> new BoatItem(ModEntityType.POTATO_RAFT.get(), p), p -> p.rarity(ModEnumProxy.POTATO_RARITY.getValue()).stacksTo(1));
+    public static final DeferredItem<Item> POTATO_RAFT = ITEMS.registerItem(
+            "potato_raft",
+            BoatItem::new,
+            p -> p.rarity(ModEnumProxy.POTATO_RARITY.getValue()).stacksTo(1).spawns(ModEntityType.POTATO_RAFT.get()).dispensed(DispenseBehaviorIds.BOAT)
+    );
     public static final DeferredItem<Item> POTATO_CHEST_RAFT = ITEMS.registerItem(
-            "potato_chest_raft", p -> new BoatItem(ModEntityType.POTATO_CHEST_RAFT.get(), p), p -> p.rarity(ModEnumProxy.POTATO_RARITY.getValue()).stacksTo(1)
+            "potato_chest_raft",
+            BoatItem::new,
+            p -> p.rarity(ModEnumProxy.POTATO_RARITY.getValue()).stacksTo(1).spawns(ModEntityType.POTATO_CHEST_RAFT.get()).dispensed(DispenseBehaviorIds.BOAT)
     );
 
     public static void register(IEventBus eventBus) {
