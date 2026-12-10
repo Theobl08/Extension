@@ -1,6 +1,6 @@
 package net.theobl.extension.item.alchemy;
 
-import net.minecraft.core.registries.BuiltInRegistries;
+import net.minecraft.core.registries.Registries;
 import net.minecraft.world.effect.MobEffectInstance;
 import net.minecraft.world.effect.MobEffects;
 import net.minecraft.world.item.alchemy.Potion;
@@ -11,7 +11,7 @@ import net.theobl.extension.Extension;
 import net.theobl.extension.effect.ModMobEffects;
 
 public class ModPotions {
-    public static final DeferredRegister<Potion> POTIONS = DeferredRegister.create(BuiltInRegistries.POTION, Extension.MODID);
+    public static final DeferredRegister<Potion> POTIONS = DeferredRegister.create(Registries.POTION, Extension.MODID);
 
     public static final DeferredHolder<Potion, Potion> DECAY = POTIONS.register(
             "decay", () -> new Potion("decay", new MobEffectInstance(MobEffects.WITHER, 800, 1)));

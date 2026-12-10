@@ -1,13 +1,13 @@
 package net.theobl.extension.stats;
 
-import net.minecraft.core.registries.BuiltInRegistries;
+import net.minecraft.core.registries.Registries;
 import net.minecraft.resources.Identifier;
 import net.neoforged.bus.api.IEventBus;
 import net.neoforged.neoforge.registries.DeferredRegister;
 import net.theobl.extension.Extension;
 
 public class ModStats {
-    public static final DeferredRegister<Identifier> STATS = DeferredRegister.create(BuiltInRegistries.CUSTOM_STAT, Extension.MODID);
+    public static final DeferredRegister<Identifier> STATS = DeferredRegister.create(Registries.CUSTOM_STAT, Extension.MODID);
 
     public static final Identifier INTERACT_WITH_FLETCHING_TABLE = makeCustomStat("interact_with_fletching_table");
 

@@ -1,7 +1,7 @@
 package net.theobl.extension.fluid;
 
 import net.minecraft.core.particles.ParticleOptions;
-import net.minecraft.core.registries.BuiltInRegistries;
+import net.minecraft.core.registries.Registries;
 import net.minecraft.server.level.ServerLevel;
 import net.minecraft.sounds.SoundEvents;
 import net.minecraft.world.level.Level;
@@ -15,13 +15,12 @@ import net.neoforged.neoforge.registries.DeferredHolder;
 import net.neoforged.neoforge.registries.DeferredRegister;
 import net.theobl.extension.Extension;
 import net.theobl.extension.block.ModBlocks;
-import net.theobl.extension.client.particle.ModDripParticle;
 import net.theobl.extension.gamerules.ModGameRules;
 import net.theobl.extension.item.ModItems;
 import net.theobl.extension.particles.ModParticleTypes;
 
 public class ModFluids {
-    public static final DeferredRegister<Fluid> FLUIDS = DeferredRegister.create(BuiltInRegistries.FLUID, Extension.MODID);
+    public static final DeferredRegister<Fluid> FLUIDS = DeferredRegister.create(Registries.FLUID, Extension.MODID);
 
     public static final DeferredHolder<Fluid, FlowingFluid> BEETROOT_SOUP = FLUIDS.register(
             "beetroot_soup",

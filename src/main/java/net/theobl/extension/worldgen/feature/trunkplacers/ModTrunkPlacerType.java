@@ -1,7 +1,7 @@
 package net.theobl.extension.worldgen.feature.trunkplacers;
 
 import com.mojang.serialization.MapCodec;
-import net.minecraft.core.registries.BuiltInRegistries;
+import net.minecraft.core.registries.Registries;
 import net.minecraft.world.level.levelgen.feature.trunkplacers.TrunkPlacer;
 import net.minecraft.world.level.levelgen.feature.trunkplacers.TrunkPlacerType;
 import net.neoforged.bus.api.IEventBus;
@@ -10,7 +10,7 @@ import net.neoforged.neoforge.registries.DeferredRegister;
 import net.theobl.extension.Extension;
 
 public class ModTrunkPlacerType {
-    public static final DeferredRegister<TrunkPlacerType<?>> TRUNK_PLACER_TYPES = DeferredRegister.create(BuiltInRegistries.TRUNK_PLACER_TYPE, Extension.MODID);
+    public static final DeferredRegister<TrunkPlacerType<?>> TRUNK_PLACER_TYPES = DeferredRegister.create(Registries.TRUNK_PLACER_TYPE, Extension.MODID);
 
     public static DeferredHolder<TrunkPlacerType<?>, TrunkPlacerType<PotatoTrunkPlacer>> POTATO_TRUNK_PLACER = register("potato_trunk_placer", PotatoTrunkPlacer.CODEC);
 
