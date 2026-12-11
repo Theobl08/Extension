@@ -4,6 +4,7 @@ import net.minecraft.core.HolderLookup;
 import net.minecraft.core.registries.BuiltInRegistries;
 import net.minecraft.data.PackOutput;
 import net.minecraft.data.tags.TagAppender;
+import net.minecraft.references.BlockItemIds;
 import net.minecraft.resources.ResourceKey;
 import net.minecraft.tags.BlockItemTags;
 import net.minecraft.tags.BlockTags;
@@ -11,10 +12,14 @@ import net.minecraft.tags.ItemTags;
 import net.minecraft.tags.TagKey;
 import net.minecraft.world.item.BucketItem;
 import net.minecraft.world.item.Item;
+import net.minecraft.world.item.Items;
+import net.minecraft.world.level.ItemLike;
 import net.minecraft.world.level.block.Block;
+import net.minecraft.world.level.block.Blocks;
 import net.minecraft.world.level.block.CartographyTableBlock;
+import net.minecraft.world.level.block.WeatheringCopper;
 import net.neoforged.neoforge.common.Tags;
-import net.neoforged.neoforge.common.data.BlockTagCopyingItemTagProvider;
+import net.neoforged.neoforge.common.data.ItemTagsProvider;
 import net.neoforged.neoforge.registries.DeferredBlock;
 import net.neoforged.neoforge.registries.DeferredHolder;
 import net.theobl.extension.Extension;
@@ -27,9 +32,9 @@ import net.theobl.extension.tags.ModItemTags;
 
 import java.util.concurrent.CompletableFuture;
 
-public class ModItemTagsProvider extends BlockTagCopyingItemTagProvider {
-    public ModItemTagsProvider(PackOutput output, CompletableFuture<HolderLookup.Provider> lookupProvider, CompletableFuture<TagLookup<Block>> blockTags) {
-        super(output, lookupProvider, blockTags, Extension.MODID);
+public class ModItemTagsProvider extends ItemTagsProvider {
+    public ModItemTagsProvider(PackOutput output, CompletableFuture<HolderLookup.Provider> lookupProvider) {
+        super(output, lookupProvider, Extension.MODID);
     }
 
     @Override
@@ -39,6 +44,7 @@ public class ModItemTagsProvider extends BlockTagCopyingItemTagProvider {
 
     @Override
     protected void addTags(HolderLookup.Provider provider) {
+        new ModBlockItemTagsProvider(tagId -> ModBlockItemTagsProvider.wrapForItems(this.tag(tagId.item()))).run();
         tag(Tags.Items.CROPS).add(ModItems.BLUE_NETHER_WART);
         tag(Tags.Items.BRICKS_NETHER).add(ModItems.RED_NETHER_BRICK, ModItems.BLUE_NETHER_BRICK);
         tag(Tags.Items.BRICKS).add(ModItems.RED_NETHER_BRICK, ModItems.BLUE_NETHER_BRICK);
@@ -48,54 +54,45 @@ public class ModItemTagsProvider extends BlockTagCopyingItemTagProvider {
         tag(ItemTags.CHEST_BOATS).add(ModItems.POTATO_CHEST_RAFT, ModItems.WOODEN_CHEST_BOAT);
 
         tag(ItemTags.DECORATED_POT_SHERDS).add(ModItems.EMPTY_POTTERY_SHERD);
-        copy(BlockItemTags.LANTERNS);
 
-        copy(BlockItemTags.LEAVES);
-        copy(BlockItemTags.SAPLINGS);
-        copy(BlockItemTags.LOGS);
-        copy(Tags.BlockItems.NATURAL_WOODS);
-        copy(Tags.BlockItems.STRIPPED_LOGS);
-        copy(Tags.BlockItems.STRIPPED_WOODS);
-        copy(BlockItemTags.LOGS_THAT_BURN);
-        copy(BlockItemTags.PLANKS);
-        copy(BlockItemTags.WOODEN_STAIRS);
-        copy(BlockItemTags.WOODEN_SLABS);
-        copy(BlockItemTags.WOODEN_FENCES);
-        copy(BlockItemTags.FENCE_GATES);
-        copy(Tags.BlockItems.FENCE_GATES_WOODEN);
-        copy(BlockItemTags.WOODEN_DOORS);
-        copy(BlockItemTags.WOODEN_TRAPDOORS);
-        copy(BlockItemTags.WOODEN_PRESSURE_PLATES);
-        copy(BlockItemTags.WOODEN_BUTTONS);
-        copy(BlockItemTags.WOODEN_SHELVES);
-        copy(BlockItemTags.SIGNS);
-        copy(BlockItemTags.HANGING_SIGNS);
+        tag(ModItemTags.COPPER_FIRE_BASE_BLOCKS)
+                .addTag(ItemTags.COPPER)
+                .remove(BlockItemIds.COPPER_BLOCK.weathering().oxidized().item())
+                .addAll(Blocks.CHISELED_COPPER.asList().stream().filter(this::isNotOxidized).map(ItemLike::asItem).toList())
+                .addAll(Blocks.COPPER_GRATE.asList().stream().filter(this::isNotOxidized).map(ItemLike::asItem).toList())
+                .addAll(Blocks.CUT_COPPER.asList().stream().filter(this::isNotOxidized).map(ItemLike::asItem).toList())
+                .addAll(Blocks.CUT_COPPER_STAIRS.asList().stream().filter(this::isNotOxidized).map(ItemLike::asItem).toList())
+                .addAll(Blocks.CUT_COPPER_SLAB.asList().stream().filter(this::isNotOxidized).map(ItemLike::asItem).toList())
+                .addAll(Blocks.COPPER_TRAPDOOR.asList().stream().filter(this::isNotOxidized).map(ItemLike::asItem).toList())
+                .addAll(Blocks.COPPER_BULB.asList().stream().filter(this::isNotOxidized).map(ItemLike::asItem).toList())
+                .add(Items.COPPER_ORE, Items.DEEPSLATE_COPPER_ORE)
+                .add(ModBlocks.COPPER_O_LANTERN.asItem())
+                .add(Items.VERDANT_FROGLIGHT);
 
-        copy(BlockItemTags.BAMBOO_BLOCKS);
-        copy(Tags.BlockItems.BOOKSHELVES);
+        tag(ModItemTags.REDSTONE_FIRE_BASE_BLOCKS)
+                .addTag(BlockItemTags.REDSTONE_ORES.item())
+                .add(Items.REDSTONE_BLOCK)
+                .add(ModBlocks.REDSTONE_O_LANTERN.asItem())
+                .add(ModBlocks.CARMINE_FROGLIGHT.asItem());
 
-        copy(BlockItemTags.STAIRS);
-        copy(BlockItemTags.SLABS);
-        copy(BlockItemTags.WALLS);
-        copy(BlockItemTags.FENCES);
-        copy(BlockItemTags.SOUL_FIRE_BASE_BLOCKS);
-        copy(ModBlockTags.COPPER_FIRE_BASE_BLOCKS, ModItemTags.COPPER_FIRE_BASE_BLOCKS);
-        copy(ModBlockTags.ENDER_FIRE_BASE_BLOCKS, ModItemTags.ENDER_FIRE_BASE_BLOCKS);
-        copy(ModBlockTags.REDSTONE_FIRE_BASE_BLOCKS, ModItemTags.REDSTONE_FIRE_BASE_BLOCKS);
-        copy(BlockTags.PIGLIN_REPELLENTS, ItemTags.PIGLIN_REPELLENTS);
-        copy(Tags.BlockItems.FENCES);
-        copy(Tags.BlockItems.FENCES_NETHER_BRICK);
-        copy(Tags.BlockItems.GLASS_PANES);
-        copy(Tags.BlockItems.PUMPKINS);
-
-        copy(Tags.BlockItems.SANDSTONE_BLOCKS);
-        copy(Tags.BlockItems.SANDSTONE_STAIRS);
-        copy(Tags.BlockItems.SANDSTONE_SLABS);
-        copy(ModBlockItemTags.SANDSTONE_SOUL_BLOCKS);
-        copy(ModBlockItemTags.SANDSTONE_SOUL_STAIRS);
-        copy(ModBlockItemTags.SANDSTONE_SOUL_SLABS);
-
-        copy(Tags.BlockItems.COBBLESTONES_MOSSY);
+        tag(ModItemTags.ENDER_FIRE_BASE_BLOCKS)
+                .addTag(Tags.BlockItems.END_STONES.item())
+                .add(Items.END_STONE_BRICKS)
+                .add(Items.END_STONE_BRICK_STAIRS)
+                .add(Items.END_STONE_BRICK_SLAB)
+                .add(Items.END_STONE_BRICK_WALL)
+                .add(Items.PURPUR_BLOCK)
+                .add(Items.PURPUR_STAIRS)
+                .add(Items.PURPUR_SLAB)
+                .add(Items.PURPUR_PILLAR)
+                .add(ModBlocks.CHISELED_END_STONE_BRICKS.asItem())
+                .add(ModBlocks.POLISHED_END_STONE.asItem())
+                .add(ModBlocks.POLISHED_END_STONE_STAIRS.asItem())
+                .add(ModBlocks.POLISHED_END_STONE_SLAB.asItem())
+                .add(ModBlocks.POLISHED_END_STONE_WALL.asItem())
+                .add(ModBlocks.PURPUR_WALL.asItem())
+                .add(ModBlocks.ENDER_O_LANTERN.asItem())
+                .add(Items.PEARLESCENT_FROGLIGHT);
 
         tag(ItemTags.SULFUR_CUBE_ARCHETYPE_FAST_FLAT).add(ModBlocks.CERULEAN_FROGLIGHT.asItem(), ModBlocks.CARMINE_FROGLIGHT.asItem());
         tag(ItemTags.SULFUR_CUBE_ARCHETYPE_SLOW_BOUNCY)
@@ -111,14 +108,11 @@ public class ModItemTagsProvider extends BlockTagCopyingItemTagProvider {
                 .add(ModBlocks.CRACKED_RED_NETHER_BRICKS.asItem(), ModBlocks.CHISELED_RED_NETHER_BRICKS.asItem(), ModBlocks.RED_NETHER_BRICK_TILES.asItem(), ModBlocks.RED_NETHER_BRICK_PILLAR.asItem())
                 .add(ModBlocks.BLUE_NETHER_BRICKS.asItem(), ModBlocks.CRACKED_BLUE_NETHER_BRICKS.asItem(), ModBlocks.CHISELED_BLUE_NETHER_BRICKS.asItem(), ModBlocks.BLUE_NETHER_BRICK_TILES.asItem(), ModBlocks.BLUE_NETHER_BRICK_PILLAR.asItem())
                 .add(ModBlocks.SOUL_SANDSTONE.asItem(), ModBlocks.CHISELED_SOUL_SANDSTONE.asItem(), ModBlocks.CUT_SOUL_SANDSTONE.asItem(), ModBlocks.SMOOTH_SOUL_SANDSTONE.asItem());
-        copy(Tags.BlockItems.FROGLIGHTS);
 
         ModItems.ITEMS.getEntries().stream()
                 .filter(i -> i.get() instanceof BucketItem)
                 .forEach(i -> tag(Tags.Items.BUCKETS).add(i));
 
-        copy(Tags.BlockItems.BARRELS_WOODEN);
-        copy(Tags.BlockItems.PLAYER_WORKSTATIONS_CRAFTING_TABLES);
         tag(Tags.Items.VILLAGER_JOB_SITES)
                 .addAll(ModBlocks.LECTERNS.values().stream().map(DeferredBlock::asItem).toList())
                 .addAll(ModBlocks.BARRELS.values().stream().map(DeferredBlock::asItem).toList());
@@ -127,5 +121,10 @@ public class ModItemTagsProvider extends BlockTagCopyingItemTagProvider {
                 tag(Tags.Items.VILLAGER_JOB_SITES).add(block.asItem());
             }
         }
+    }
+
+    private boolean isNotOxidized(Block block) {
+        return !(block instanceof WeatheringCopper copper)
+                || copper.getAge() != WeatheringCopper.WeatherState.OXIDIZED;
     }
 }

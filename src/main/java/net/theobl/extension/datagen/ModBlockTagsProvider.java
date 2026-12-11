@@ -36,11 +36,7 @@ public class ModBlockTagsProvider extends BlockTagsProvider {
 
     @Override
     protected void addTags(HolderLookup.Provider provider) {
-        tag(Tags.BlockItems.FENCES_NETHER_BRICK)
-                .add(ModBlocks.RED_NETHER_BRICK_FENCE)
-                .add(ModBlocks.BLUE_NETHER_BRICK_FENCE);
-
-        tag(Tags.BlockItems.GLASS_PANES).add(ModBlocks.TINTED_GLASS_PANE);
+        new ModBlockItemTagsProvider(tagId -> ModBlockItemTagsProvider.wrapForBlocks(this.tag(tagId.block()))).run();
         tag(BlockTags.BLOCKS_MOTION_NO_LEAVES)
                 .add(ModBlocks.TINTED_GLASS_PANE)
                 .add(ModBlocks.ENDER_CAMPFIRE, ModBlocks.COPPER_CAMPFIRE, ModBlocks.REDSTONE_CAMPFIRE)
@@ -68,16 +64,13 @@ public class ModBlockTagsProvider extends BlockTagsProvider {
                 .add(ModBlocks.CRACKED_RED_NETHER_BRICKS, ModBlocks.CHISELED_RED_NETHER_BRICKS, ModBlocks.RED_NETHER_BRICK_TILES, ModBlocks.RED_NETHER_BRICK_PILLAR)
                 .add(ModBlocks.BLUE_NETHER_BRICKS, ModBlocks.CRACKED_BLUE_NETHER_BRICKS, ModBlocks.CHISELED_BLUE_NETHER_BRICKS, ModBlocks.BLUE_NETHER_BRICK_TILES, ModBlocks.BLUE_NETHER_BRICK_PILLAR)
                 .add(ModBlocks.SOUL_SANDSTONE, ModBlocks.CHISELED_SOUL_SANDSTONE, ModBlocks.CUT_SOUL_SANDSTONE, ModBlocks.SMOOTH_SOUL_SANDSTONE);
-        tag(Tags.BlockItems.BOOKSHELVES).addAll(ModBlocks.BOOKSHELVES);
         tag(BlockTags.ENCHANTMENT_POWER_PROVIDER).addAll(ModBlocks.BOOKSHELVES);
-        tag(Tags.BlockItems.FROGLIGHTS).add(ModBlocks.CERULEAN_FROGLIGHT, ModBlocks.CARMINE_FROGLIGHT);
         tag(BlockTags.SWORD_EFFICIENT)
                 .add(ModBlocks.SOUL_O_LANTERN)
                 .add(ModBlocks.REDSTONE_O_LANTERN)
                 .add(ModBlocks.COPPER_O_LANTERN)
                 .add(ModBlocks.ENDER_O_LANTERN);
 
-        tag(Tags.BlockItems.COBBLESTONES_MOSSY).add(ModBlocks.MOSSY_COBBLED_DEEPSLATE);
         tag(BlockTags.DANGEROUS_FOR_TELEPORTATION)
                 .add(ModBlocks.ENDER_FIRE, ModBlocks.COPPER_FIRE, ModBlocks.REDSTONE_FIRE)
                 .add(ModBlocks.ENDER_CAMPFIRE, ModBlocks.COPPER_CAMPFIRE, ModBlocks.REDSTONE_CAMPFIRE);
@@ -103,17 +96,6 @@ public class ModBlockTagsProvider extends BlockTagsProvider {
 
         tag(BlockTags.WALL_POST_OVERRIDE).add(ModBlocks.ENDER_TORCH);
         tag(BlockTags.CAMPFIRES).add(ModBlocks.COPPER_CAMPFIRE, ModBlocks.REDSTONE_CAMPFIRE, ModBlocks.ENDER_CAMPFIRE);
-        tag(BlockTags.SOUL_FIRE_BASE_BLOCKS).add(ModBlocks.SOUL_O_LANTERN).add(ModBlocks.CERULEAN_FROGLIGHT);
-        tag(Tags.BlockItems.SANDSTONE_BLOCKS).addTag(ModBlockItemTags.SANDSTONE_SOUL_BLOCKS.block());
-        tag(Tags.BlockItems.SANDSTONE_STAIRS).addTag(ModBlockItemTags.SANDSTONE_SOUL_STAIRS.block());
-        tag(Tags.BlockItems.SANDSTONE_SLABS).addTag(ModBlockItemTags.SANDSTONE_SOUL_SLABS.block());
-        tag(Tags.BlockItems.PUMPKINS)
-                .add(ModBlocks.SOUL_O_LANTERN)
-                .add(ModBlocks.COPPER_O_LANTERN)
-                .add(ModBlocks.REDSTONE_O_LANTERN)
-                .add(ModBlocks.ENDER_O_LANTERN);
-
-        tag(BlockTags.PIGLIN_REPELLENTS).add(ModBlocks.SOUL_O_LANTERN);
 
         tag(BlockTags.FIRE).add(ModBlocks.COPPER_FIRE, ModBlocks.REDSTONE_FIRE, ModBlocks.ENDER_FIRE);
         tag(BlockTags.REPLACEABLE).add(ModBlocks.COPPER_FIRE, ModBlocks.REDSTONE_FIRE, ModBlocks.ENDER_FIRE);
@@ -157,33 +139,10 @@ public class ModBlockTagsProvider extends BlockTagsProvider {
                 .add(ModBlocks.ENDER_O_LANTERN)
                 .add(Blocks.PEARLESCENT_FROGLIGHT);
 
-        tag(BlockTags.LANTERNS).add(ModBlocks.ENDER_LANTERN).add(ModBlocks.REDSTONE_LANTERN);
-
         tag(BlockTags.SWORD_EFFICIENT).add(ModBlocks.POTATO_FRUIT);
-        tag(BlockTags.LOGS).add(ModBlocks.POTATO_STEM, ModBlocks.POTATO_HYPHAE)
-                .add(ModBlocks.WOODEN_LOG, ModBlocks.WOODEN_WOOD, ModBlocks.STRIPPED_WOODEN_LOG, ModBlocks.STRIPPED_WOODEN_WOOD);
-        tag(BlockItemTags.LOGS_THAT_BURN).add(ModBlocks.WOODEN_LOG, ModBlocks.WOODEN_WOOD, ModBlocks.STRIPPED_WOODEN_LOG, ModBlocks.STRIPPED_WOODEN_WOOD);
         tag(BlockTags.OVERWORLD_NATURAL_LOGS).add(ModBlocks.POTATO_STEM);
-        tag(Tags.BlockItems.NATURAL_WOODS).add(ModBlocks.POTATO_HYPHAE);
-        tag(Tags.BlockItems.STRIPPED_LOGS).add(ModBlocks.STRIPPED_WOODEN_LOG);
-        tag(Tags.BlockItems.STRIPPED_WOODS).add(ModBlocks.STRIPPED_WOODEN_WOOD);
-        tag(BlockTags.PLANKS).add(ModBlocks.POTATO_PLANKS, ModBlocks.WOODEN_PLANKS);
-        tag(BlockTags.WOODEN_STAIRS).add(ModBlocks.POTATO_STAIRS, ModBlocks.WOODEN_STAIRS);
-        tag(BlockTags.WOODEN_SLABS).add(ModBlocks.POTATO_SLAB, ModBlocks.WOODEN_SLAB);
-        tag(BlockTags.WOODEN_FENCES).add(ModBlocks.POTATO_FENCE, ModBlocks.WOODEN_FENCE);
-        tag(BlockTags.FENCE_GATES).add(ModBlocks.POTATO_FENCE_GATE, ModBlocks.WOODEN_FENCE_GATE);
-        tag(Tags.BlockItems.FENCE_GATES_WOODEN).add(ModBlocks.POTATO_FENCE_GATE, ModBlocks.WOODEN_FENCE_GATE);
-        tag(BlockTags.WOODEN_DOORS).add(ModBlocks.POTATO_DOOR, ModBlocks.WOODEN_DOOR);
-        tag(BlockTags.WOODEN_TRAPDOORS).add(ModBlocks.POTATO_TRAPDOOR, ModBlocks.WOODEN_TRAPDOOR);
-        tag(BlockTags.WOODEN_PRESSURE_PLATES).add(ModBlocks.POTATO_PRESSURE_PLATE, ModBlocks.WOODEN_PRESSURE_PLATE);
-        tag(BlockTags.WOODEN_BUTTONS).add(ModBlocks.POTATO_BUTTON, ModBlocks.WOODEN_BUTTON);
-        tag(BlockItemTags.WOODEN_SHELVES).addAll(ModBlocks.BLOCKS.getEntries().stream().filter(b -> b.get() instanceof ShelfBlock).toList());
-        tag(BlockTags.STANDING_SIGNS).add(ModBlocks.POTATO_SIGN, ModBlocks.WOODEN_SIGN);
         tag(BlockTags.WALL_SIGNS).add(ModBlocks.POTATO_WALL_SIGN, ModBlocks.WOODEN_WALL_SIGN);
-        tag(BlockTags.CEILING_HANGING_SIGNS).add(ModBlocks.POTATO_HANGING_SIGN, ModBlocks.WOODEN_HANGING_SIGN);
         tag(BlockTags.WALL_HANGING_SIGNS).add(ModBlocks.POTATO_WALL_HANGING_SIGN, ModBlocks.WOODEN_WALL_HANGING_SIGN);
-
-        tag(BlockTags.BAMBOO_BLOCKS).add(ModBlocks.BAMBOO_WOOD);
 
         tag(BlockTags.REPLACEABLE_BY_MUSHROOMS).add(ModBlocks.ORANGE_SHRUB, ModBlocks.YELLOW_SHRUB);
         tag(BlockTags.REPLACEABLE).add(ModBlocks.ORANGE_SHRUB, ModBlocks.YELLOW_SHRUB);
@@ -192,28 +151,11 @@ public class ModBlockTagsProvider extends BlockTagsProvider {
         tag(BlockTags.CONDUIT_EFFECT_BLOCK).add(ModBlocks.CHISELED_PRISMARINE, ModBlocks.POLISHED_PRISMARINE);
 
         for(DeferredHolder<Block, ? extends Block> deferredBlock : ModBlocks.BLOCKS.getEntries()){
-            if(deferredBlock.get() instanceof StairBlock)
-                tag(BlockTags.STAIRS).add(deferredBlock);
-
-            if(deferredBlock.get() instanceof SlabBlock)
-                tag(BlockTags.SLABS).add(deferredBlock);
-
-            if(deferredBlock.get() instanceof WallBlock)
-                tag(BlockTags.WALLS).add(deferredBlock);
-
-            if(deferredBlock.get() instanceof FenceBlock) {
-                tag(BlockTags.FENCES).add(deferredBlock);
-                tag(Tags.BlockItems.FENCES).add(deferredBlock);
-            }
-
             if(deferredBlock.get() instanceof AbstractCauldronBlock) {
                 tag(BlockTags.CAULDRONS).add(deferredBlock);
                 tag(Tags.Blocks.VILLAGER_JOB_SITES).add(deferredBlock);
             }
 
-            if(deferredBlock.get() instanceof CraftingTableBlock) {
-                tag(Tags.BlockItems.PLAYER_WORKSTATIONS_CRAFTING_TABLES).add(deferredBlock);
-            }
             if(deferredBlock.get() instanceof CartographyTableBlock) {
                 tag(Tags.Blocks.VILLAGER_JOB_SITES).add(deferredBlock);
             }
@@ -228,29 +170,12 @@ public class ModBlockTagsProvider extends BlockTagsProvider {
             }
             if(deferredBlock.get() instanceof BarrelBlock) {
                 tag(Tags.Blocks.VILLAGER_JOB_SITES).add(deferredBlock);
-                tag(Tags.BlockItems.BARRELS_WOODEN).add(deferredBlock);
                 tag(BlockTags.GUARDED_BY_PIGLINS).add(deferredBlock);
             }
-
-            if(deferredBlock.get() instanceof SaplingBlock)
-                tag(BlockItemTags.SAPLINGS.block()).add(deferredBlock);
 
             if(deferredBlock.get() instanceof FlowerPotBlock) {
                 tag(BlockTags.FLOWER_POTS).add(deferredBlock);
                 tag(BlockTags.WASHED_AWAY_BY_FLUIDS).add(deferredBlock);
-            }
-
-            if(deferredBlock.get() instanceof LeavesBlock)
-                tag(BlockTags.LEAVES).add(deferredBlock);
-
-            if(deferredBlock.get().toString().contains("soul_sandstone")) {
-                tag(BlockTags.SOUL_FIRE_BASE_BLOCKS).add(deferredBlock);
-                if(deferredBlock.get() instanceof StairBlock)
-                    tag(ModBlockItemTags.SANDSTONE_SOUL_STAIRS).add(deferredBlock);
-                else if(deferredBlock.get() instanceof SlabBlock)
-                    tag(ModBlockItemTags.SANDSTONE_SOUL_SLABS).add(deferredBlock);
-                else if(!(deferredBlock.get() instanceof WallBlock))
-                    tag(ModBlockItemTags.SANDSTONE_SOUL_BLOCKS).add(deferredBlock);
             }
             
             if(mineableWithPickaxe(deferredBlock.get()))

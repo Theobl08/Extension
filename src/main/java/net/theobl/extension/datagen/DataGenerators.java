@@ -38,21 +38,22 @@ public class DataGenerators {
 
     @SubscribeEvent
     public static void gatherData(GatherDataEvent.Client event) {
-        event.createProvider(ModRecipePrioritiesProvider::new);
-        event.createProvider(ModDataMapProvider::new);
-        event.createProvider(ModGlobalLootModifierProvider::new);
+        event.addProvider(ModRecipePrioritiesProvider::new);
+        event.addProvider(ModDataMapProvider::new);
+        event.addProvider(ModGlobalLootModifierProvider::new);
 
-        event.createBlockAndItemTags(ModBlockTagsProvider::new, ModItemTagsProvider::new);
-        event.createProvider(ModEntityTypeTagsProvider::new);
-        event.createProvider(ModFluidTagsProvider::new);
+        event.addProvider(ModBlockTagsProvider::new);
+        event.addProvider(ModItemTagsProvider::new);
+        event.addProvider(ModEntityTypeTagsProvider::new);
+        event.addProvider(ModFluidTagsProvider::new);
 
-        event.createProvider(ModModelProvider::new);
-        event.createProvider(ModSpriteSourceProvider::new);
-        event.createProvider(ModLanguageProvider::new);
+        event.addProvider(ModModelProvider::new);
+        event.addProvider(ModSpriteSourceProvider::new);
+        event.addProvider(ModLanguageProvider::new);
 
-        event.createProvider(ModParticleDescriptionProvider::new);
+        event.addProvider(ModParticleDescriptionProvider::new);
 
-        event.createProvider(ModBiomeTagsProvider::new);
-        event.createProvider(ModWorldPresetTagsProvider::new);
+        event.addProvider(ModBiomeTagsProvider::new);
+        event.addProvider(ModWorldPresetTagsProvider::new);
     }
 }
