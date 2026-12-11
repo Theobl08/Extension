@@ -159,6 +159,10 @@ public class ModLanguageProvider extends LanguageProvider {
             add(tagId.item(), capitalizeString(field.getName()));
         }
 
+        //Tags translations forgotten by NeoForge
+        add(Tags.BlockItems.DYEABLE_SIMPLE.block(), "Simple Dyeable Items");
+        add(Tags.BlockItems.DYEABLE_DYNAMIC.block(), "Dynamically Dyeable Items");
+
         add("item.minecraft.tipped_arrow.effect.awkward", "Awkward Tipped Arrow");
         add("item.minecraft.tipped_arrow.effect.mundane", "Mundane Tipped Arrow");
         add("item.minecraft.tipped_arrow.effect.thick", "Thick Tipped Arrow");

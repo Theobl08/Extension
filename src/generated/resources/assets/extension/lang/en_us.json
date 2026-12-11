@@ -334,6 +334,8 @@
   "tag.banner_pattern.minecraft.pattern_item.mojang": "Pattern Item Mojang",
   "tag.banner_pattern.minecraft.pattern_item.piglin": "Pattern Item Piglin",
   "tag.banner_pattern.minecraft.pattern_item.skull": "Pattern Item Skull",
+  "tag.block.c.dyeable.dynamic": "Dynamically Dyeable Items",
+  "tag.block.c.dyeable.simple": "Simple Dyeable Items",
   "tag.block.minecraft.acacia_logs": "Acacia Logs",
   "tag.block.minecraft.air": "Air",
   "tag.block.minecraft.all_hanging_signs": "All Hanging Signs",
