@@ -46,7 +46,7 @@ public class ModLanguageProvider extends LanguageProvider {
     List<String> translatedKeys = new ArrayList<>();
     private static final List<String> POTIONS_TYPES = List.of("potion.", "splash_potion.", "lingering_potion.", "tipped_arrow.");
     public ModLanguageProvider(PackOutput output) {
-        super(output, Extension.MODID, "en_us");
+        super(output, "en_us");
     }
 
     @Override

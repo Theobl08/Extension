@@ -47,7 +47,7 @@ public class ModModelProvider extends ModelProvider {
             Extension.MODID + ":template_cauldron_content_full", TextureSlot.CONTENT);
 
     public ModModelProvider(PackOutput output) {
-        super(output, Extension.MODID);
+        super(output);
     }
 
     public final List<BlockFamily> familyWithExistingFullBlock = ImmutableList.of(

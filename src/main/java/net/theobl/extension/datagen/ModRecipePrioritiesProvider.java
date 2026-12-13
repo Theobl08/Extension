@@ -15,7 +15,7 @@ import java.util.concurrent.CompletableFuture;
 
 public class ModRecipePrioritiesProvider extends RecipePrioritiesProvider {
     public ModRecipePrioritiesProvider(PackOutput output, CompletableFuture<HolderLookup.Provider> registries) {
-        super(output, registries, Extension.MODID);
+        super(output, registries);
     }
 
     @Override

@@ -131,7 +131,7 @@ dependencies {
 //    implementation "maven.modrinth:sodium:mc${minecraft_version}-${sodium_version}-neoforge"
     compileOnly "net.caffeinemc:sodium-neoforge-api:${sodium_version}+mc${minecraft_version}"
     compileOnly "net.caffeinemc:sodium-neoforge-mod:${sodium_version}+mc${minecraft_version}"
-//    runtimeOnly "net.caffeinemc:sodium-neoforge:${sodium_version}+mc${minecraft_version}"
+    runtimeOnly "net.caffeinemc:sodium-neoforge:${sodium_version}+mc${minecraft_version}"
 
     compileOnly "curse.maven:jade-324717:${jade_version}-sources" // Get both standard jar and sources jar, see https://cursemaven.com/test/324717/8326243-sources
 
