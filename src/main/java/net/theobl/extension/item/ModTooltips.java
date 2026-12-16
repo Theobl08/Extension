@@ -21,9 +21,9 @@ import net.theobl.extension.block.ModBlocks;
 import java.util.function.Predicate;
 
 public final class ModTooltips {
-    ///The Minecraft Bedrock Edition {@code blue} formatting color
+    ///The Minecraft Bedrock Edition `blue` formatting color
     private static final TextColor BEDROCK_EDITION_BLUE = TextColor.fromRgb(0x447FFF);
-    ///The Minecraft Bedrock Edition {@code material_redstone} formatting color
+    ///The Minecraft Bedrock Edition `material_redstone` formatting color
     private static final TextColor MATERIAL_REDSTONE = TextColor.fromRgb(0xEE222C);
 
     //Minecraft BE additional item tooltips
