@@ -105,6 +105,11 @@ public class ModBlockFamilies {
             .generateStonecutterRecipe()
             .getFamily();
 
+    public static final BlockFamily TUFF = familyBuilder(Blocks.TUFF)
+            .pillar(ModBlocks.TUFF_PILLAR)
+            .generateStonecutterRecipe()
+            .getFamily();
+
     public static final BlockFamily SMOOTH_BASALT = familyBuilder(Blocks.SMOOTH_BASALT)
             .stairs(ModBlocks.SMOOTH_BASALT_STAIRS)
             .slab(ModBlocks.SMOOTH_BASALT_SLAB)

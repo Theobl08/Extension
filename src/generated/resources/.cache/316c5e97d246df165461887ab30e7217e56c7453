@@ -1,4 +1,4 @@
-// 26.4	2026-12-11T20:40:37.7396785	extension-global/Tags for minecraft:block
+// 26.4	2026-12-16T16:20:51.662258	extension-global/Tags for minecraft:block
 36f8cbc5e9616d7035a1297ed9de1d21f5acc0a0 data/c/tags/block/barrels/wooden.json
 ec11c9e13861d470609a4ba896ce98c1f7d7ba15 data/c/tags/block/bookshelves.json
 2aee1117d2fc55569ff6958a113b96c99d257b4f data/c/tags/block/cobblestones/mossy.json
@@ -24,7 +24,7 @@ da2d8b8fd462ab175138420cc0ef37ccc0f3ce50 data/c/tags/block/villager_job_sites.js
 d33ccc1978338567020b500743d7fb840f45f2b5 data/extension/tags/block/redstone_fire_base_blocks.json
 4adf5b941cac85c0ee24f444633aa2c07e620ef0 data/minecraft/tags/block/bamboo_blocks.json
 d667e42c883815bd4c57cf083e14855b9e09551b data/minecraft/tags/block/beehives.json
-51c3298c8b26c457467255abd4308f13c755f04e data/minecraft/tags/block/blocks_motion_no_leaves.json
+2a4e701b67afbb94466064c8c52db54584b35e1a data/minecraft/tags/block/blocks_motion_no_leaves.json
 c2b25de3136547dc1ae29b20e9c2ec38656ae6fa data/minecraft/tags/block/campfires.json
 d4dca80551a0d488392912428cdc618c8b8e9197 data/minecraft/tags/block/cannot_place_basalt_pillar_on.json
 f7481ed0934d180f6722445192ba76d7a33b9cef data/minecraft/tags/block/cauldrons.json
@@ -43,7 +43,7 @@ a1d01b6a1b82929ecb7315678011273652b41d66 data/minecraft/tags/block/lanterns.json
 849c65e713331fe9b95480d65b79644059852397 data/minecraft/tags/block/logs.json
 ad560967a6352795f259343e635d474297f96410 data/minecraft/tags/block/logs_that_burn.json
 c63e57b7ef316e5d0af0db34d5c11464b586bfb2 data/minecraft/tags/block/mineable/axe.json
-5e00459917518fa6265504fdefe486ef636dbf73 data/minecraft/tags/block/mineable/pickaxe.json
+0c22933b7e90074de4f0408ebd32789d27d986d6 data/minecraft/tags/block/mineable/pickaxe.json
 7238cf37c9e8dd7f0c3001c2314b0bed9c0d714b data/minecraft/tags/block/needs_stone_tool.json
 45d7047b9d3567131955bd6cd85d4b295042277a data/minecraft/tags/block/overworld_natural_logs.json
 3486cb571e4d7f4403ec590dfafb6972d44ae7da data/minecraft/tags/block/piglin_repellents.json

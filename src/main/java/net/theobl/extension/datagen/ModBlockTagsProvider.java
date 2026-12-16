@@ -60,6 +60,7 @@ public class ModBlockTagsProvider extends BlockTagsProvider {
                 .add(ModBlocks.CHISELED_MUD_BRICKS, ModBlocks.POLISHED_PACKED_MUD)
                 .add(ModBlocks.CHISELED_PRISMARINE, ModBlocks.POLISHED_PRISMARINE)
                 .add(ModBlocks.MOSSY_COBBLED_DEEPSLATE, ModBlocks.MOSSY_DEEPSLATE_BRICKS)
+                .add(ModBlocks.TUFF_PILLAR)
                 .add(ModBlocks.NETHER_BRICK_TILES, ModBlocks.NETHER_BRICK_PILLAR)
                 .add(ModBlocks.CRACKED_RED_NETHER_BRICKS, ModBlocks.CHISELED_RED_NETHER_BRICKS, ModBlocks.RED_NETHER_BRICK_TILES, ModBlocks.RED_NETHER_BRICK_PILLAR)
                 .add(ModBlocks.BLUE_NETHER_BRICKS, ModBlocks.CRACKED_BLUE_NETHER_BRICKS, ModBlocks.CHISELED_BLUE_NETHER_BRICKS, ModBlocks.BLUE_NETHER_BRICK_TILES, ModBlocks.BLUE_NETHER_BRICK_PILLAR)
@@ -197,6 +198,7 @@ public class ModBlockTagsProvider extends BlockTagsProvider {
                         block.toString().contains("chiseled") ||
                         block instanceof CrafterBlock ||
                         block instanceof EnchantingTableBlock ||
+                        block.defaultBlockState().is(ModBlocks.TUFF_PILLAR) ||
                         block.defaultBlockState().is(ModBlocks.NETHERITE_STAIRS));
     }
 

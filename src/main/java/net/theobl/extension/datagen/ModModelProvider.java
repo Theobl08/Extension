@@ -53,6 +53,7 @@ public class ModModelProvider extends ModelProvider {
     public final List<BlockFamily> familyWithExistingFullBlock = ImmutableList.of(
             ModBlockFamilies.QUARTZ_BRICKS,
             ModBlockFamilies.SMOOTH_BASALT,
+            ModBlockFamilies.TUFF,
             ModBlockFamilies.NETHER_BRICKS,
             ModBlockFamilies.NETHER_BRICK_TILES, // Full block generated in the previous family
             ModBlockFamilies.RED_NETHER_BRICKS,

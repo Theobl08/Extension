@@ -1,4 +1,4 @@
-// 26.4	2026-12-11T20:40:37.7406786	extension-global/Model Definitions
+// 26.4	2026-12-16T15:15:42.539542	extension-global/Model Definitions
 ae4a2e7f5077949611658877c0c00d6829b76e85 assets/extension/blockstates/acacia_barrel.json
 01c2ee2af2b0277d3cab85e2833ad86f54d8499e assets/extension/blockstates/acacia_beehive.json
 bbc2c6dca4ccf5e4a9d05f5f2fba572ee87793c6 assets/extension/blockstates/acacia_bookshelf.json
@@ -246,6 +246,7 @@ ae7c85865271d81e2ac23a263ba5e154cf8c196e assets/extension/blockstates/stone_wall
 e603e402b7143bae572ad5545b15c1c2a1962ab0 assets/extension/blockstates/stripped_wooden_log.json
 a0454cc8f1a51e7bcb7cb28b0039ce1767870d0c assets/extension/blockstates/stripped_wooden_wood.json
 96632fd62461d4eb6576547fb27cf7491ca4d8ec assets/extension/blockstates/tinted_glass_pane.json
+35ad5b609aa4d1884461310e5f3a9c6a0862c588 assets/extension/blockstates/tuff_pillar.json
 e0f3bcadab3549a7a6728649c3d86286dc924e94 assets/extension/blockstates/warped_barrel.json
 67475d5d0103a77bb8b73e5b53cb79286d26bcca assets/extension/blockstates/warped_beehive.json
 4b38ff89c43703551b385a6c251bc324caf5b86e assets/extension/blockstates/warped_bookshelf.json
@@ -513,6 +514,7 @@ e0ce8dc3b8fe21ce40c03372284480c53510660c assets/extension/items/stone_wall.json
 0fa3d2ca31d977f6ac4f73b31e275d8db2faf809 assets/extension/items/stripped_wooden_log.json
 2cbfc797a2422cb512b2f0afc7dc362301371595 assets/extension/items/stripped_wooden_wood.json
 0a971af525fb56b00077dc0721e6d6e220fdcf40 assets/extension/items/tinted_glass_pane.json
+fb2980eac227f9b48f667f36f710bcbf239ec08f assets/extension/items/tuff_pillar.json
 117dd490a6a0ce2144c46791696eba68307a9f93 assets/extension/items/warped_barrel.json
 4dca27314fd3442bc34c50a5d94001ea080c4cf6 assets/extension/items/warped_beehive.json
 cb67c018c3f3b02db0b2f29bdc3650c33b86d702 assets/extension/items/warped_bookshelf.json
@@ -1189,6 +1191,8 @@ b55af13128d5f1e4f699c27479eb2d175bef04fa assets/extension/models/block/tinted_gl
 406a9ca7ffad0e3a41b3e4be87de4e5526b72bec assets/extension/models/block/tinted_glass_pane_post.json
 21f56d741b97e59477ebcb8e4df7e6bfc1826ab5 assets/extension/models/block/tinted_glass_pane_side.json
 9e40b62afcca6431743ccf3a4a36f8a4bd76d823 assets/extension/models/block/tinted_glass_pane_side_alt.json
+cf619957875f2b3396cc0777ae6bbe1e81ff15b7 assets/extension/models/block/tuff_pillar.json
+9f84ed9fd1af47322d6989e3affa75f8b9fa9750 assets/extension/models/block/tuff_pillar_horizontal.json
 b71ccb002ed5bd9c6e6bfbbe26120b0f744e6b9c assets/extension/models/block/warped_barrel.json
 ba6be5babc5c519e43cc4b7f089f375108827833 assets/extension/models/block/warped_barrel_open.json
 6505bedb6844a6c1cd9dd04a395d59b0b673f3f1 assets/extension/models/block/warped_beehive_empty.json

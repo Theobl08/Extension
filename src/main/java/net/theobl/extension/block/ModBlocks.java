@@ -89,6 +89,12 @@ public class ModBlocks {
     public static final DeferredBlock<Block> POLISHED_END_STONE_SLAB = registerSlab("polished_end_stone_slab", POLISHED_END_STONE);
     public static final DeferredBlock<Block> POLISHED_END_STONE_WALL = registerWall("polished_end_stone_wall", POLISHED_END_STONE);
 
+    public static final DeferredBlock<Block> TUFF_PILLAR = registerBlock(
+            "tuff_pillar",
+            RotatedPillarBlock::new,
+            BlockBehaviour.Properties.ofFullCopy(Blocks.TUFF)
+    );
+
     public static final DeferredBlock<Block> TINTED_GLASS_PANE = registerBlock("tinted_glass_pane",
             IronBarsBlock::new, BlockBehaviour.Properties.ofFullCopy(Blocks.STAINED_GLASS_PANE.gray()));
 
