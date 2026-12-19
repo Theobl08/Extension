@@ -39,6 +39,10 @@ public class Config {
             BUILDER.comment("Show additional item info under the item name")
                     .define("showAdditionalItemInformation", true);
 
+    public static final ModConfigSpec.BooleanValue FALLING_LEAF_PARTICLES_ON_SPRUCE_LEAVES =
+            BUILDER.comment("Restore falling particles on spruce leaves, removed by Mojang in 26.3")
+                    .define("fallingLeafParticlesOnSpruceLeaves", false);
+
     static final ModConfigSpec SPEC = BUILDER.build();
 
     public static Boolean clearVoid;
@@ -48,6 +52,7 @@ public class Config {
     public static Boolean unbreakableAtMaxUnbreakingLevel;
     public static Boolean pistonsCanPushBlockEntities;
     public static Boolean showAdditionalItemInformation;
+    public static Boolean fallingLeafParticlesOnSpruceLeaves;
 
     @SubscribeEvent
     static void onLoad(final ModConfigEvent event) {
@@ -58,5 +63,6 @@ public class Config {
         unbreakableAtMaxUnbreakingLevel = UNBREAKABLE_AT_MAX_UNBREAKING_LEVEL.get();
         pistonsCanPushBlockEntities = PISTONS_CAN_PUSH_BLOCK_ENTITIES.get();
         showAdditionalItemInformation = SHOW_ADDITIONAL_ITEM_INFORMATION.get();
+        fallingLeafParticlesOnSpruceLeaves = FALLING_LEAF_PARTICLES_ON_SPRUCE_LEAVES.get();
     }
 }

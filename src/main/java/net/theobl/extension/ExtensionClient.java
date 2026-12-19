@@ -2,23 +2,33 @@ package net.theobl.extension;
 
 import com.mojang.datafixers.util.Either;
 import com.mojang.serialization.Codec;
+import net.minecraft.client.Minecraft;
 import net.minecraft.client.OptionInstance;
 import net.minecraft.client.color.block.BlockTintSources;
 import net.minecraft.client.gui.screens.worldselection.PresetEditor;
 import net.minecraft.client.model.object.boat.BoatModel;
 import net.minecraft.client.model.object.boat.RaftModel;
+import net.minecraft.client.multiplayer.ClientLevel;
 import net.minecraft.client.particle.FlameParticle;
+import net.minecraft.client.player.LocalPlayer;
 import net.minecraft.client.renderer.entity.BoatRenderer;
 import net.minecraft.client.renderer.entity.RaftRenderer;
+import net.minecraft.core.BlockPos;
+import net.minecraft.core.Direction;
+import net.minecraft.core.particles.ColorParticleOption;
+import net.minecraft.core.particles.ParticleTypes;
 import net.minecraft.network.chat.Component;
 import net.minecraft.server.packs.PackType;
 import net.minecraft.server.packs.repository.Pack;
 import net.minecraft.server.packs.repository.PackSource;
 import net.minecraft.util.ARGB;
+import net.minecraft.util.ParticleUtils;
+import net.minecraft.util.RandomSource;
 import net.minecraft.world.effect.MobEffectInstance;
 import net.minecraft.world.effect.MobEffects;
 import net.minecraft.world.entity.player.Player;
 import net.minecraft.world.item.Items;
+import net.minecraft.world.level.block.Block;
 import net.minecraft.world.level.block.Blocks;
 import net.minecraft.world.level.block.state.BlockState;
 import net.neoforged.api.distmarker.Dist;
@@ -37,6 +47,7 @@ import net.neoforged.neoforge.client.registries.DependentDeferredRegister;
 import net.neoforged.neoforge.client.registries.NeoForgeClientRegistries;
 import net.neoforged.neoforge.common.NeoForge;
 import net.neoforged.neoforge.event.AddPackFindersEvent;
+import net.neoforged.neoforge.event.tick.LevelTickEvent;
 import net.neoforged.neoforge.registries.DeferredRegister;
 import net.theobl.extension.block.ModBlocks;
 import net.theobl.extension.block.entity.ModBlockEntityType;
@@ -56,6 +67,7 @@ import net.theobl.extension.worldgen.presets.ModWorldPresets;
 
 import java.util.List;
 import java.util.Optional;
+import java.util.function.IntConsumer;
 
 // This class will not load on dedicated servers. Accessing client side code from here is safe.
 @Mod(value = Extension.MODID, dist = Dist.CLIENT)
@@ -128,6 +140,55 @@ public class ExtensionClient {
             event.setCanceled(true);
         } else if(!Extension.gamerule_fire_damage && Config.noFireOverlay && blockState.is(Blocks.FIRE))
             event.setCanceled(true);
+    }
+
+    @SubscribeEvent
+    private static void clientLevelTick(LevelTickEvent.Post event) {
+        if(event.getLevel() instanceof ClientLevel level && Minecraft.getInstance().player instanceof Player player && Config.fallingLeafParticlesOnSpruceLeaves) {
+            //We will restore the falling particle on Spruce Leaves, removed in 26.3 by Mojang
+            var xt = player.getBlockX();
+            var yt = player.getBlockY();
+            var zt = player.getBlockZ();
+
+            // Copy of ClientLevel#animateTick
+            int r = 32;
+            BlockPos.MutableBlockPos pos = new BlockPos.MutableBlockPos();
+            RandomSource random = level.getRandom();
+
+            //This IntConsumer mimic the call of ClientLevel#doAnimateTick in the "for" loop of ClientLevel#animateTick
+            IntConsumer doAnimateTick = i -> {
+                // Partial copy of ClientLevel#doAnimateTick
+                int x = xt + random.nextInt(i) - random.nextInt(i);
+                int y = yt + random.nextInt(i) - random.nextInt(i);
+                int z = zt + random.nextInt(i) - random.nextInt(i);
+                pos.set(x, y, z);
+                BlockState state = level.getBlockState(pos);
+                // Partial copy ends here
+                if(!state.is(Blocks.SPRUCE_LEAVES)) {
+                    return;
+                }
+
+                // Copy of FallingParticleLeavesBlock#makeFallingLeavesParticles,
+                // called from Block#animateTick,
+                // called from ClientLevel#doAnimateTick (as "state.getBlock().animateTick(state, this, pos, animateRandom);")
+                BlockPos below = pos.below();
+                BlockState belowState = level.getBlockState(below);
+                if (!(random.nextFloat() >= 0.01)) {
+                    if (!Block.isFaceFull(belowState.getCollisionShape(level, below), Direction.UP)) {
+
+                        // Copy of TintedParticleLeavesBlock#spawnFallingLeavesParticle
+                        ColorParticleOption particle = ColorParticleOption.create(ParticleTypes.TINTED_LEAVES, level.getClientLeafTintColor(pos));
+                        ParticleUtils.spawnParticleBelow(level, pos, random, particle);
+                    }
+                }
+            };
+
+            // This is a copy of said "for" loop
+            for (int i = 0; i < 667; i++) {
+                doAnimateTick.accept(r / 2);
+                doAnimateTick.accept(r);
+            }
+        }
     }
 
     public static void registerParticleProviders(IEventBus eventBus) {

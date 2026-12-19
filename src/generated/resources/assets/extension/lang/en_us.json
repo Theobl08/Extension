@@ -281,6 +281,7 @@
   "entity.extension.wooden_chest_boat": "Wooden Boat with Chest",
   "extension.configuration.boatStepUp": "Boat Step Up",
   "extension.configuration.clearVoid": "Clear Void",
+  "extension.configuration.fallingLeafParticlesOnSpruceLeaves": "Falling Leaf Particles On Spruce Leaves",
   "extension.configuration.farmlandTrampling": "Farmland Trampling",
   "extension.configuration.noFireOverlay": "No Fire Overlay",
   "extension.configuration.pistonsPushBlockEntities": "Pistons Push Block Entities",

@@ -129,6 +129,7 @@ public class ModLanguageProvider extends LanguageProvider {
         addConfig(Config.UNBREAKABLE_AT_MAX_UNBREAKING_LEVEL);
         addConfig(Config.PISTONS_CAN_PUSH_BLOCK_ENTITIES);
         addConfig(Config.SHOW_ADDITIONAL_ITEM_INFORMATION);
+        addConfig(Config.FALLING_LEAF_PARTICLES_ON_SPRUCE_LEAVES);
 
         translateTags(BannerPatternTags.class);
         translateTags(BiomeTags.class);
