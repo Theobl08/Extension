@@ -151,29 +151,17 @@ public class ModBlockTagsProvider extends BlockTagsProvider {
 
         tag(BlockTags.CONDUIT_EFFECT_BLOCK).add(ModBlocks.CHISELED_PRISMARINE, ModBlocks.POLISHED_PRISMARINE);
 
-        for(DeferredHolder<Block, ? extends Block> deferredBlock : ModBlocks.BLOCKS.getEntries()){
-            if(deferredBlock.get() instanceof AbstractCauldronBlock) {
-                tag(BlockTags.CAULDRONS).add(deferredBlock);
-                tag(Tags.Blocks.VILLAGER_JOB_SITES).add(deferredBlock);
-            }
+        tag(BlockTags.CAULDRONS).add(ModBlocks.MILK_CAULDRON, ModBlocks.POTION_CAULDRON, ModBlocks.BEETROOT_SOUP_CAULDRON, ModBlocks.MUSHROOM_STEW_CAULDRON);
+        tag(BlockTags.BEEHIVES).addAll(ModBlocks.BEEHIVES);
+        tag(BlockTags.GUARDED_BY_PIGLINS).addAll(ModBlocks.BARRELS);
+        tag(Tags.Blocks.VILLAGER_JOB_SITES)
+                .add(ModBlocks.MILK_CAULDRON, ModBlocks.POTION_CAULDRON, ModBlocks.BEETROOT_SOUP_CAULDRON, ModBlocks.MUSHROOM_STEW_CAULDRON)
+                .addAll(ModBlocks.CARTOGRAPHY_TABLES)
+                .addAll(ModBlocks.FLETCHING_TABLES)
+                .addAll(ModBlocks.LECTERNS)
+                .addAll(ModBlocks.BARRELS);
 
-            if(deferredBlock.get() instanceof CartographyTableBlock) {
-                tag(Tags.Blocks.VILLAGER_JOB_SITES).add(deferredBlock);
-            }
-            if(deferredBlock.get() instanceof FletchingTableBlock) {
-                tag(Tags.Blocks.VILLAGER_JOB_SITES).add(deferredBlock);
-            }
-            if(deferredBlock.get() instanceof BeehiveBlock) {
-                tag(BlockTags.BEEHIVES).add(deferredBlock);
-            }
-            if(deferredBlock.get() instanceof LecternBlock) {
-                tag(Tags.Blocks.VILLAGER_JOB_SITES).add(deferredBlock);
-            }
-            if(deferredBlock.get() instanceof BarrelBlock) {
-                tag(Tags.Blocks.VILLAGER_JOB_SITES).add(deferredBlock);
-                tag(BlockTags.GUARDED_BY_PIGLINS).add(deferredBlock);
-            }
-
+        for(DeferredHolder<Block, ? extends Block> deferredBlock : ModBlocks.BLOCKS.getEntries()) {
             if(deferredBlock.get() instanceof FlowerPotBlock) {
                 tag(BlockTags.FLOWER_POTS).add(deferredBlock);
                 tag(BlockTags.WASHED_AWAY_BY_FLUIDS).add(deferredBlock);

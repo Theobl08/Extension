@@ -2,6 +2,8 @@
   "values": [
     "extension:milk_cauldron",
     "extension:potion_cauldron",
+    "extension:beetroot_soup_cauldron",
+    "extension:mushroom_stew_cauldron",
     "extension:oak_cartography_table",
     "extension:spruce_cartography_table",
     "extension:birch_cartography_table",
@@ -49,8 +51,6 @@
     "extension:bamboo_barrel",
     "extension:cherry_barrel",
     "extension:pale_oak_barrel",
-    "extension:poplar_barrel",
-    "extension:beetroot_soup_cauldron",
-    "extension:mushroom_stew_cauldron"
+    "extension:poplar_barrel"
   ]
 }
