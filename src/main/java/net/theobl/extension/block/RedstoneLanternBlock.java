@@ -10,6 +10,7 @@ import net.minecraft.world.level.BlockGetter;
 import net.minecraft.world.level.Level;
 import net.minecraft.world.level.block.Block;
 import net.minecraft.world.level.block.LanternBlock;
+import net.minecraft.world.level.block.LevelEvent;
 import net.minecraft.world.level.block.RedstoneTorchBlock;
 import net.minecraft.world.level.block.state.BlockState;
 import net.minecraft.world.level.block.state.StateDefinition;
@@ -59,7 +60,7 @@ public class RedstoneLanternBlock extends LanternBlock {
             if (flag) {
                 level.setBlock(pos, state.setValue(LIT, Boolean.FALSE), UPDATE_NEIGHBORS | UPDATE_CLIENTS);
                 if (RedstoneTorchBlock.isToggledTooFrequently(level, pos, true)) {
-                    level.levelEvent(1502, pos, 0);
+                    level.levelEvent(LevelEvent.REDSTONE_TORCH_BURNOUT, pos, 0);
                     level.scheduleTick(pos, level.getBlockState(pos).getBlock(), 160);
                 }
             }
